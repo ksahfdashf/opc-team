@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "opc-team",
+  "version": "1.0.0",
+  "description": "Session-scoped software delivery with independent reviews, explicit approval and traceable verification.",
+  "repository": "https://github.com/ksahfdashf/opc-team",
+  "keywords": ["codex", "team-workflow", "review", "verification"],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/opc-setup/SKILL.md",
+      "interface": {
+        "displayName": "OPC 软件团队",
+        "shortDescription": "按会话启用的方案评审、老板拍板与可追溯交付",
+        "category": "Productivity"
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "runtimeSourceVersion": "3.6.0",
+  "sourceProject": "Codex OPC Tool",
+  "pluginVersion": "1.0.0",
+  "hashMeaning": "upstreamSha256 identifies imported originals before plugin adaptation, not the final files. Use the generated build manifest and ZIP SHA-256 for release integrity.",
+  "importedFiles": [
+    {
+      "path": "scripts/opc-approval.cjs",
+      "upstreamSha256": "cac5a2979d5b9edcdb3e786929fe7a8a8c1c8c47262c33b4260d556cce146b43"
+    },
+    {
+      "path": "scripts/opc-lock.cjs",
+      "upstreamSha256": "91778d504b1828fc92ce0fda8e6d1cae6bd90e738136a6a57fea6adc5c1a63be"
+    },
+    {
+      "path": "scripts/opc-plan-review.cjs",
+      "upstreamSha256": "1fdc64450ea96d39262c0511846cfeb51d111d949666b14fa94ee029adbbdd17"
+    },
+    {
+      "path": "scripts/opc-quality-redaction.cjs",
+      "upstreamSha256": "be1cf7a3419cfe4d36d1322db3b86b3ff05886b02b295ad1007c56908a81f4a5"
+    },
+    {
+      "path": "scripts/opc-quality.cjs",
+      "upstreamSha256": "415ceaf8d7f878412c3983d9adec57dc1d6ebb5886204f11ff991fb08b40ecc0"
+    },
+    {
+      "path": "scripts/opc-roster.cjs",
+      "upstreamSha256": "766faf36f764d713d8455b683ce48dad29cd45ce9d39800176a5b9f9046fa14f"
+    },
+    {
+      "path": "scripts/opc-speech.cjs",
+      "upstreamSha256": "53de721920d3a6b1c36e9a7b8ca9d99eae6cec406b0f2cfb501addb031e889f7"
+    },
+    {
+      "path": "scripts/opc-state.cjs",
+      "upstreamSha256": "3684a2dbd022d9b30d929083434319c58d9f6884f52e99ea3ba61825bbc955fc"
+    },
+    {
+      "path": "scripts/opc-visibility.cjs",
+      "upstreamSha256": "f8596a6788ab767245c9e5dce8bac4157bffad5c2dbd1e1c5584e3c7b220ded8"
+    },
+    {
+      "path": "references/identity.md",
+      "upstreamSha256": "154261d3b3d04746fcac0e06a378e01840b949a2803ce6a7ef6828d5577fea91"
+    },
+    {
+      "path": "references/meeting.md",
+      "upstreamSha256": "8ab3c732ea5f2c00a5bd584e9801508eb644957c4840d419b3ac6431c4931747"
+    },
+    {
+      "path": "references/plan-review.md",
+      "upstreamSha256": "ef681f1e24d4dd969a9d7e6378f219098b3b8fa66bb0094daf35a3ff54a4ab35"
+    },
+    {
+      "path": "references/quality.md",
+      "upstreamSha256": "04962ff02a002bee1267931f87d66b624f707a1adecf36d95f60eca2c85f749f"
+    },
+    {
+      "path": "references/speech.md",
+      "upstreamSha256": "01a1d92ccdfb5cb424d9e3fb0d0389b11895b37a3f3f464aee8094ad8ae1bec1"
+    },
+    {
+      "path": "references/visibility.md",
+      "upstreamSha256": "0d843f0c0d606e801f43450798b1a66b42a06285a57981f3c5a1cd277ca17328"
+    },
+    {
+      "path": "references/workflow.md",
+      "upstreamSha256": "e9680fda004571cde78424a595ccb096a5f42613afa134ae1f6ccba77dde1047"
+    },
+    {
+      "path": "SKILL.md",
+      "upstreamSha256": "ddba642384c524b20072ef74388a53e152ed8827ff15ac922bb37fa78324b23b"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "upstreamSha256": "bd5e4de8149fdcf2d20e77f8baee39a06146226de7675b28339f2b1e96346e9e"
+    },
+    {
+      "path": "assets/speech/speech.html",
+      "upstreamSha256": "de97c50ed64950d616659cf3320caf89a03e446888afb69f6718906c0a59175d"
+    }
+  ],
+  "excluded": [
+    "third-party avatar artwork",
+    "historical reports",
+    "installer fixtures",
+    "global installers"
+  ]
+}

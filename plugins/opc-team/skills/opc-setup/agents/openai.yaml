@@ -1,0 +1,6 @@
+interface:
+  display_name: "OPC 插件设置"
+  short_description: "检查 Node 环境、插件文件与宿主能力，只读完成首次设置，不启用团队流程"
+  default_prompt: "使用 $opc-team:opc-setup 只读检查 OPC 插件的运行环境、文件和可确认宿主能力，报告结果；不要开启团队、创建业务任务或修改全局配置。"
+policy:
+  allow_implicit_invocation: false

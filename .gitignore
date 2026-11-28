@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.env
+.env.*
+!.env.example
+.opc/
+test-results/
+tests/generated/
+
+# Keep generated reports, local installations and credentials out of Git.
+installation.json
+installer-fixture-*/
+*.pem
+*.key

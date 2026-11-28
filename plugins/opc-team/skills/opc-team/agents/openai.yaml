@@ -1,0 +1,6 @@
+interface:
+  display_name: "OPC 软件团队"
+  short_description: "仅在选中的会话启用团队评审、明确批准和可追溯的软件交付"
+  default_prompt: "使用 $opc-team:opc-team 处理本次软件需求：先独立评审并给出推荐方案，获得当前方案批准后完成实现、验证和交付；不持久开启其他任务或会话。"
+policy:
+  allow_implicit_invocation: false

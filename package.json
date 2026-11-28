@@ -1,0 +1,15 @@
+{
+  "name": "opc-team-plugin-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "Development and distribution workspace for the OPC Team Codex plugin.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "validate": "node scripts/validate-plugin.cjs",
+    "test": "node scripts/run-tests.cjs",
+    "build": "node scripts/build-plugin.cjs",
+    "pack:plugin": "node scripts/pack-plugin.cjs",
+    "doctor": "node plugins/opc-team/skills/opc-team/scripts/opc-doctor.cjs"
+  }
+}

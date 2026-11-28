@@ -1,0 +1,73 @@
+<article id="__OPC_ROOT_ID__" class="opc-speech" aria-label="__OPC_TITLE__ · __OPC_EVENT__" data-opc-event="__OPC_EVENT__">
+  <style>
+    #__OPC_ROOT_ID__ {
+      --opc-speech-ink: light-dark(#202124, #eeeeef);
+      --opc-speech-muted: light-dark(#60646c, #b0b3ba);
+      color-scheme: light dark;
+      box-sizing: border-box;
+      display: block;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+      color: var(--opc-speech-ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      font-weight: 400;
+      overflow-wrap: anywhere;
+    }
+    #__OPC_ROOT_ID__ .opc-speech-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+    #__OPC_ROOT_ID__ .opc-speech-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 8px;
+      row-gap: 2px;
+      min-width: 0;
+    }
+    #__OPC_ROOT_ID__ .opc-speech-identity { font-weight: 500; }
+    #__OPC_ROOT_ID__ .opc-speech-event {
+      color: var(--opc-speech-muted);
+      font-size: 12px;
+    }
+    #__OPC_ROOT_ID__ .opc-speech-content {
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+      margin-top: 8px;
+    }
+    #__OPC_ROOT_ID__ .opc-speech-content p {
+      margin: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  </style>
+  <header class="opc-speech-header">
+    <div class="opc-speech-meta">
+      <span class="opc-speech-identity">__OPC_TITLE__</span>
+      <span class="opc-speech-event">__OPC_EVENT__</span>
+    </div>
+  </header>
+  <div class="opc-speech-content">
+    __OPC_PARAGRAPHS__
+  </div>
+</article>
