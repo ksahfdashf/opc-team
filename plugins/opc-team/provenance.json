@@ -1,7 +1,7 @@
 {
   "runtimeSourceVersion": "3.6.0",
   "sourceProject": "Codex OPC Tool",
-  "pluginVersion": "1.0.0",
+  "pluginVersion": "1.1.0",
   "hashMeaning": "upstreamSha256 identifies imported originals before plugin adaptation, not the final files. Use the generated build manifest and ZIP SHA-256 for release integrity.",
   "importedFiles": [
     {
@@ -86,5 +86,178 @@
     "historical reports",
     "installer fixtures",
     "global installers"
-  ]
+  ],
+  "runtimeSourceVersionMeaning": "runtimeSourceVersion and importedFiles are the immutable original 3.6.0 import history, not the current review or final plugin file hashes.",
+  "reviewedUpstream": {
+    "version": "3.6.1",
+    "reviewedAt": "2026-11-30",
+    "importedRoot": "skill/opc-team",
+    "scope": "Re-review the 19 original imports, relay runtime and relay regression source, plus the intentionally excluded global installation integration. This is not a claim to import every upstream repository file.",
+    "hashMeaning": "Every upstreamSha256 below hashes original upstream bytes. Registered plugin adaptations intentionally have no pinned output digest here; build manifests and ZIP checksums cover final plugin output without provenance self-reference.",
+    "versionFile": {
+      "path": "VERSION",
+      "upstreamSha256": "de58d841bd709aa85a66ecc500dfbb48e7c207e84c399e30e751e8ccad6e8c9b"
+    },
+    "files": [
+      {
+        "path": "skill/opc-team/scripts/opc-approval.cjs",
+        "upstreamSha256": "cac5a2979d5b9edcdb3e786929fe7a8a8c1c8c47262c33b4260d556cce146b43",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/scripts/opc-approval.cjs",
+        "reason": "Retain plugin path resolution and stricter approval-intent protections."
+      },
+      {
+        "path": "skill/opc-team/scripts/opc-lock.cjs",
+        "upstreamSha256": "91778d504b1828fc92ce0fda8e6d1cae6bd90e738136a6a57fea6adc5c1a63be",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/scripts/opc-lock.cjs",
+        "reason": "Resolve plugin paths and retain plugin lock compatibility protections."
+      },
+      {
+        "path": "skill/opc-team/scripts/opc-plan-review.cjs",
+        "upstreamSha256": "1fdc64450ea96d39262c0511846cfeb51d111d949666b14fa94ee029adbbdd17",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/scripts/opc-plan-review.cjs",
+        "reason": "Retain plugin path resolution and review-gate integration."
+      },
+      {
+        "path": "skill/opc-team/scripts/opc-quality-redaction.cjs",
+        "upstreamSha256": "be1cf7a3419cfe4d36d1322db3b86b3ff05886b02b295ad1007c56908a81f4a5",
+        "classification": "ported",
+        "pluginPath": "plugins/opc-team/skills/opc-team/scripts/opc-quality-redaction.cjs",
+        "reason": "Keep the original upstream bytes unchanged."
+      },
+      {
+        "path": "skill/opc-team/scripts/opc-quality.cjs",
+        "upstreamSha256": "415ceaf8d7f878412c3983d9adec57dc1d6ebb5886204f11ff991fb08b40ecc0",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/scripts/opc-quality.cjs",
+        "reason": "Retain plugin path resolution and quality lifecycle protections."
+      },
+      {
+        "path": "skill/opc-team/scripts/opc-roster.cjs",
+        "upstreamSha256": "766faf36f764d713d8455b683ce48dad29cd45ce9d39800176a5b9f9046fa14f",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/scripts/opc-roster.cjs",
+        "reason": "Resolve runtime resources from the loaded plugin skill."
+      },
+      {
+        "path": "skill/opc-team/scripts/opc-speech.cjs",
+        "upstreamSha256": "53de721920d3a6b1c36e9a7b8ca9d99eae6cec406b0f2cfb501addb031e889f7",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/scripts/opc-speech.cjs",
+        "reason": "Resolve runtime assets from the loaded plugin skill."
+      },
+      {
+        "path": "skill/opc-team/scripts/opc-state.cjs",
+        "upstreamSha256": "3684a2dbd022d9b30d929083434319c58d9f6884f52e99ea3ba61825bbc955fc",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/scripts/opc-state.cjs",
+        "reason": "Retain plugin paths, initialization concurrency and state protections."
+      },
+      {
+        "path": "skill/opc-team/scripts/opc-visibility.cjs",
+        "upstreamSha256": "f8596a6788ab767245c9e5dce8bac4157bffad5c2dbd1e1c5584e3c7b220ded8",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/scripts/opc-visibility.cjs",
+        "reason": "Retain plugin paths and independently packaged runtime entry."
+      },
+      {
+        "path": "skill/opc-team/references/identity.md",
+        "upstreamSha256": "3eb7e71328cbc8c4dd42479b6cbe1bb2403dd00e4bb39e5eb665bea533e5a775",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/references/identity.md",
+        "reason": "Integrate the 3.6.1 session-wide presentation protocol while preserving fully qualified plugin entries, loaded-skill paths and read-only plugin cache boundaries."
+      },
+      {
+        "path": "skill/opc-team/references/meeting.md",
+        "upstreamSha256": "ee33703c4ec2881d4d5046547e17f7790135f1daed3e2bd2020ef9266f087c4e",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/references/meeting.md",
+        "reason": "Integrate the 3.6.1 session-wide presentation protocol while preserving fully qualified plugin entries, loaded-skill paths and read-only plugin cache boundaries."
+      },
+      {
+        "path": "skill/opc-team/references/plan-review.md",
+        "upstreamSha256": "ef681f1e24d4dd969a9d7e6378f219098b3b8fa66bb0094daf35a3ff54a4ab35",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/references/plan-review.md",
+        "reason": "Document plugin entry, loaded-skill paths and retained review protections."
+      },
+      {
+        "path": "skill/opc-team/references/quality.md",
+        "upstreamSha256": "04962ff02a002bee1267931f87d66b624f707a1adecf36d95f60eca2c85f749f",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/references/quality.md",
+        "reason": "Document plugin paths and retained quality lifecycle protections."
+      },
+      {
+        "path": "skill/opc-team/references/speech.md",
+        "upstreamSha256": "294053176a9795acfb02f0101f7fc5f052504e69fd6a380f7a17e64fca0d0519",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/references/speech.md",
+        "reason": "Integrate the 3.6.1 session-wide presentation protocol while preserving fully qualified plugin entries, loaded-skill paths and read-only plugin cache boundaries."
+      },
+      {
+        "path": "skill/opc-team/references/visibility.md",
+        "upstreamSha256": "562912e11168d85fafc2c3f9d39337201fab0f979c52a0b8349dd420ba5972f6",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/references/visibility.md",
+        "reason": "Integrate the 3.6.1 session-wide presentation protocol while preserving fully qualified plugin entries, loaded-skill paths and read-only plugin cache boundaries."
+      },
+      {
+        "path": "skill/opc-team/references/workflow.md",
+        "upstreamSha256": "ca295bcb58bcb17d4d33041730d7f0cf5a5b2aee6a3a94c32aeef5388a614cec",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/references/workflow.md",
+        "reason": "Integrate the 3.6.1 session-wide presentation protocol while preserving fully qualified plugin entries, loaded-skill paths and read-only plugin cache boundaries."
+      },
+      {
+        "path": "skill/opc-team/SKILL.md",
+        "upstreamSha256": "58c07d08be55f0d474d186fbea7b11894c0e78a418daca01f46c1e95240133d8",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/SKILL.md",
+        "reason": "Integrate the 3.6.1 session-wide presentation protocol while preserving fully qualified plugin entries, loaded-skill paths and read-only plugin cache boundaries."
+      },
+      {
+        "path": "skill/opc-team/agents/openai.yaml",
+        "upstreamSha256": "bd5e4de8149fdcf2d20e77f8baee39a06146226de7675b28339f2b1e96346e9e",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/agents/openai.yaml",
+        "reason": "Use the fully qualified plugin skill entry and explicit invocation policy."
+      },
+      {
+        "path": "skill/opc-team/assets/speech/speech.html",
+        "upstreamSha256": "de97c50ed64950d616659cf3320caf89a03e446888afb69f6718906c0a59175d",
+        "classification": "ported",
+        "pluginPath": "plugins/opc-team/skills/opc-team/assets/speech/speech.html",
+        "reason": "Keep the original upstream bytes unchanged."
+      },
+      {
+        "path": "skill/opc-team/scripts/opc-relay.cjs",
+        "upstreamSha256": "caa8c773948499d624f89e658c1549bc2a8277bf0c4cf124e84294f443767ae8",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/scripts/opc-relay.cjs",
+        "reason": "Port relay semantics using plugin opc-paths and existing state/lock APIs; retain isolated relay ledger and deliveryProof=false; harden display-name Unicode and case-insensitive reserved source/spec prefixes."
+      },
+      {
+        "path": "skill/opc-team/scripts/opc-relay.test.cjs",
+        "upstreamSha256": "0ffbe0f026a46c1f625f2f670ba4a74142004e35639e7b8a67845895312f2b04",
+        "classification": "plugin-adapted",
+        "pluginPath": "tests/core/opc-relay.test.cjs",
+        "reason": "Move regressions outside the runtime package, adapt imports to plugin paths and use system temporary fixtures."
+      },
+      {
+        "path": "scripts/opc-installation.cjs",
+        "upstreamSha256": "e7c0b00daf92cc98e134e7449284670695eb25ee3c7f47401d900a1ba9cb0f1f",
+        "classification": "excluded",
+        "reason": "Global installation and routing mutation is outside the explicitly loaded, independently distributed plugin runtime."
+      }
+    ],
+    "exclusionPolicy": [
+      "third-party avatar artwork",
+      "historical reports",
+      "installer fixtures",
+      "global installers"
+    ]
+  }
 }

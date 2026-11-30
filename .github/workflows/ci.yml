@@ -28,6 +28,12 @@ jobs:
           package-manager-cache: false
       - name: Validate plugin structure
         run: node scripts/validate-plugin.cjs
+      - name: Install locked development-only schema validator
+        run: npm ci --prefix schemas/validator --ignore-scripts --no-audit --no-fund
+      - name: Validate complete pinned official manifest schema
+        run: node scripts/validate-schema.cjs
+      - name: Validate README and documentation links and anchors
+        run: node scripts/validate-docs.cjs
       - name: Run isolated tests
         run: node scripts/run-tests.cjs --output test-results/node-tests.json --log test-results/node-events.jsonl --timeout-ms 300000
       - name: Build clean plugin directory

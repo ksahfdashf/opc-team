@@ -91,6 +91,42 @@ test('whole-reply deferred starts remain conditional even with an affirmative sc
   }
 });
 
+test('approval of a plan does not override negated or deferred permission to start', () => {
+  for (const message of [
+    '同意方案，但不是现在实施。', '同意方案，但现在还不能开始。',
+    '同意方案，但暂勿实施。', '同意方案，暂勿开始。', '批准当前方案，但切勿现在开工。',
+    '批准当前方案，但不得立即实施。', '同意方案，但不应该开始。', '同意方案，但还不能够开始。',
+    '同意方案，但目前不能实施。', '批准当前方案，不过暂时不可以动工。',
+    '同意方案，开始实施，但不要修改数据库，并且现在还不能开始。',
+    'I approve the plan, but cannot start now.', "I approve the plan, but can't begin yet.",
+    'I approve the plan, but can’t proceed now.', 'I approve the plan, but we are unable to implement it yet.'
+  ]) {
+    const result = classifyApproval(message);
+    assert.equal(result.accepted, false, message);
+    assert.equal(result.ruleId, 'original-stop-intent', message);
+    assert.equal(result.scopeReviewRequired, false, message);
+  }
+});
+
+test('named stop controls are implementation objects rather than stop instructions', () => {
+  for (const message of [
+    '同意当前方案，开发暂停按钮。', '同意当前方案，开发取消按钮。',
+    '同意方案，开发取消订单接口。', '同意方案，增加取消支付功能。',
+    '批准当前方案，新增停止菜单和撤回接口。',
+    'I approve the plan; implement the pause button.',
+    'I approve the plan; add the cancel handler and stop menu.',
+    'I approve the plan, add a before/after comparison view.'
+  ]) assert.equal(classifyApproval(message).accepted, true, message);
+  for (const message of [
+    '同意当前方案，开发暂停按钮，但是暂停。',
+    '同意当前方案，开发取消按钮，不过现在还不能开始。',
+    '同意方案，开发取消订单接口，但暂勿实施。',
+    '同意方案，我希望取消这个开发任务。',
+    'I approve the plan; implement the pause button, but stop.',
+    'I approve the plan; add the cancel handler, but cannot start now.'
+  ]) assert.equal(classifyApproval(message).accepted, false, message);
+});
+
 test('named controls and allowed internal safeguards retain normal scoped approval semantics', () => {
   for (const message of [
     '同意方案，开始实施，但不要修改暂停按钮。',

@@ -8,9 +8,11 @@
 
 入口、关闭后的授权边界和只读查询统一见 [SKILL.md](../SKILL.md)“会话边界”。本协议只在当前会话明确开启或当前任务单次授权时使用，不从历史任务推断开关。显式调用策略保持不变；安装/升级/卸载交给 Codex 插件管理器，不运行旧安装器或自动改全局文件。
 
+从开启确认起的所有助手回复均遵守 [meeting.md](meeting.md) 的统一排版，普通问答与最终回复也适用。只有开启指令或无业务任务的问答时，仅延续会话姓名、编号和样式，不调用 init、不建提案/业务任务、不登记 relay；格式化不等于启动软件工作流。
+
 ## 方案论证与方案卡
 
-用户最新选择恢复主持人转播，默认按 [meeting.md](meeting.md) 组织真实子代理公开评估、逐条转播和必要交叉问答。主代理不代写岗位内容；公开内容由实际代理产生，问题与回应真实送达，提问者反馈后收敛推荐方案。独立首轮、会话开关、当前版本拍板和质量要求不变，不把转播称为原生多作者群聊。
+按 [meeting.md](meeting.md) 组织真实子代理公开评估、逐条转播和必要交叉问答，主持人自己的判断与成员公开原文分开。主代理不代写岗位内容；公开内容由实际代理产生，问题与回应真实送达，提问者反馈后收敛推荐方案。独立首轮、会话开关、当前版本拍板和质量要求不变，不把转播称为原生多作者群聊。
 
 ### 第一轮：四个角度独立评估
 
@@ -84,6 +86,7 @@
 | proposal.md | 主负责人；可收集角色输入 | 供老板批准的版本化方案卡 |
 | discussion.md | 主负责人收集各评估方回报 | 独立评估、真实问答与修订的结论、证据及分歧处理摘要，不保存原始内部推理 |
 | plan-review.json | 主负责人通过评审助手维护，按需建立 | 候选绑定、实际评审与源报告摘要、问题处置及原审人复核；不是身份认证 |
+| relay.json | 主负责人通过 relay 助手按需维护 | 独立展示台账、公开源片段摘要与主持人转播声明；不证明送达，不是批准或质量门禁 |
 | requirements.md | 产品职责 | 用户流程与可检验的验收条件 |
 | architecture.md | 架构职责 | 获批后的详细设计、接口/数据和边界 |
 | tasks.md | 主负责人或明确分配的部分 | 依赖、文件归属、实施状态与阻塞 |
@@ -95,6 +98,8 @@
 新建任务使用 schemaVersion 2，保留 id、title、goal、projectPath、createdAt、updatedAt、status、phase、roles、run 基础字段，增加 mode 与 approval。助手兼容版本 1，旧记录不能默认视为已批准。standard/strict 的 build/plan 初始化 12 个文件；light 的 build/plan 初始化 8 个核心文件，discussion.md、tasks.md、delivery.md、prompt.md 按需创建，可将简短讨论和归属合并到 brief.md。review 保持原 11 个文件。新 build/plan 包含 quality.json，build 设置 qualityRequired=true。plan-review.json 由评审助手按需建立，不以空文件充当已评审，也不因 light 免除独立评审报告。旧已批准任务不静默迁移，旧待批准和新提交遵守当前方案门禁；review 按分析授权处理。id 为 1–80 位字母/数字/下划线/连字符，首位字母或数字；目录名与 id 一致；projectPath 为真实业务项目绝对路径；时间用 ISO 8601。
 
 成员独立评估文件、追溯表和升级卡在实际阶段按需创建，不以空文件冒充已完成工作。负责人单写质量账本与状态，子代理只写分配的评估/产物文件。quality.json 记录复核强度、验收/设计/文件/证据关联、检查结果与返工预算；独立性、发现采纳/排除与交付档位由真实评估及验收文档承载，不把账本缺少的字段或文件存在当作已完成检查。当前助手命令见 [quality.md 的内部工具](quality.md#8-内部质量助手)。
+
+relay.json 仅在已有且允许写入的任务需要展示追溯时建立，不计入初始化必需文件。`record` 与 `mark-relayed` 只维护展示记录及自身锁，不改 task/quality/plan-review、批准或预算；`render/show/check` 只读，`formatHost` 无任务排版不落盘。完整输入、源正文与包装分离、源变更及 `deliveryProof:false` 边界只在 [meeting.md](meeting.md#6-任务内转播留痕辅助) 维护。
 
 status 使用 ready/running/blocked/review/completed/cancelled；phase 使用 intake/deliberation/product/architecture/proposal/engineering/qa/acceptance/delivery。roles 含 director/product/architect/engineer/qa，各自有 idle/running/done/blocked 状态和事实 summary。run 为 null 或可核验的真实运行记录；记录正在工作不代表进程持续存活。
 

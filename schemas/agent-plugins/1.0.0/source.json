@@ -1,0 +1,9 @@
+{
+  "source": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "schemaId": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "version": "1.0.0",
+  "draft": "2020-12",
+  "verifiedAt": "2026-11-29",
+  "sha256": "bd0cfd6388f7d5c5c1b4c5edd70df030276345df115274686a0e6d52a92366ed",
+  "acquisition": "Existing local JSON copy compared with the complete official versioned schema on the verification date; retained formatting is covered by sha256."
+}

@@ -30,10 +30,10 @@ function fixture(t, file = 'src/value.cjs') {
   }));
   return { root, project, taskDir };
 }
-function record(taskDir) {
-  const result = quality.recordCheck(taskDir, { '--id': 'CHECK-001', '--stage': 'qa', '--spec': 'command.json' });
+function record(taskDir, id = 'CHECK-001') {
+  const result = quality.recordCheck(taskDir, { '--id': id, '--stage': 'qa', '--spec': 'command.json' });
   assert.equal(result.check.exitCode, 0, JSON.stringify(result));
-  return quality.readLedger(taskDir).checks[0];
+  return quality.readLedger(taskDir).checks.find(check => check.id === id);
 }
 function assertPassed(taskDir) {
   const result = quality.check(taskDir, { '--stage': 'qa' });
@@ -69,11 +69,14 @@ test('revised equivalent paths retain coverage and can resolve a return', t => {
   record(taskDir);
   quality.recordReturn(taskDir, { '--code': 'TRACE_GAP', '--ref': 'AC-001',
     '--evidence': 'Synthetic mapping review', '--fix': 'Use the native relative spelling' });
+  assert.throws(() => quality.resolveReturn(taskDir, { '--id': 'RETURN-001', '--check': 'CHECK-001',
+    '--summary': 'An old check cannot verify a newly reviewed mapping' }), /recorded after the return/);
   const native = '.' + path.sep + path.join('src', 'value.cjs');
-  quality.reviseRequirement(taskDir, { '--id': 'AC-001', '--reason': 'Equivalent native spelling', '--files': native });
+  quality.reviseRequirement(taskDir, { '--id': 'AC-001', '--reason': 'Equivalent native spelling and fresh verification', '--files': native, '--checks': 'CHECK-002' });
   assert.equal(quality.readLedger(taskDir).revisions[0].previous.files[0], 'src/value.cjs');
   assert.equal(quality.readLedger(taskDir).requirements[0].files[0], native);
-  quality.resolveReturn(taskDir, { '--id': 'RETURN-001', '--check': 'CHECK-001', '--summary': 'Same source remains covered' });
+  record(taskDir, 'CHECK-002');
+  quality.resolveReturn(taskDir, { '--id': 'RETURN-001', '--check': 'CHECK-002', '--summary': 'Fresh verification confirms the same source remains covered' });
   assertPassed(taskDir);
 });
 

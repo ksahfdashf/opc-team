@@ -59,7 +59,7 @@ test('versions, onboarding paths, hooks and release hygiene cannot silently drif
 });
 test('build copies only declared runtime files, hashes every copy and is repeatable', () => {
   const dir = fixture(), result = build({ root: dir });
-  const manifest = JSON.parse(fs.readFileSync(result.manifest)); assert.equal(manifest.version, '1.0.0');
+  const manifest = JSON.parse(fs.readFileSync(result.manifest)); assert.equal(manifest.version, '1.1.0');
   for (const file of manifest.files) assert.equal(common.sha256(fs.readFileSync(path.join(result.output, file.path))), file.sha256);
   assert.ok(!manifest.files.some(file => /test|avatars|installer|marketplace/.test(file.path)));
   const before = snapshot(result.output); assert.equal(build({ root: dir }).files, result.files); assert.deepEqual(snapshot(result.output), before);
@@ -105,4 +105,118 @@ test('portable archive paths reject backslashes, drive roots and NUL bytes', () 
 test('hardlinked build output cannot overwrite a file outside the managed artifact', () => {
   const dir = fixture(), result = build({ root: dir }), original = path.join(result.output, 'plugin.json'), external = path.join(root, 'human-copy-' + (++serial));
   fs.linkSync(original, external); const before = fs.readFileSync(external); assert.throws(() => build({ root: dir }), /unlinked/); assert.deepEqual(fs.readFileSync(external), before);
+});
+
+function changeFixture(dir) {
+  write(dir, 'plugins/opc-team/skills/opc-team/references/workflow.md', '# Updated synthetic fixture\nNo real agent work is claimed.\n');
+  write(dir, 'plugins/opc-team/skills/opc-team/scripts/opc-sample.cjs', 'module.exports = 8;\n');
+}
+function buildMetadata(output, suffix) {
+  return fs.readdirSync(path.dirname(output)).filter(name => name.startsWith('.opc-build-') && name.endsWith(suffix)).map(name => path.join(path.dirname(output), name));
+}
+function interruptedBuild(dir, afterRename) {
+  const output = path.join(dir, 'dist/opc-team');
+  const before = afterRename === 'audit' ? "if(String(from).endsWith('.tmp')&&String(to).endsWith('.audit.json'))process.exit(74);" : '';
+  const after = afterRename === 'backup' ? "path.resolve(from)===output&&String(to).endsWith('.backup')" : afterRename === 'promotion' ? "String(from).endsWith('.stage')&&path.resolve(to)===output" : 'false';
+  const script = "const fs=require('node:fs'),path=require('node:path');const {build}=require(" + JSON.stringify(require.resolve('../../scripts/build-plugin.cjs')) + ");const original=fs.renameSync;const output=" + JSON.stringify(output) + ";fs.renameSync=function(from,to){" + before + "const result=original.apply(this,arguments);if(" + after + ")process.exit(74);return result;};build({root:" + JSON.stringify(dir) + "});";
+  const child = cp.spawnSync(process.execPath, ['-e', script], { encoding: 'utf8', windowsHide: true, timeout: 15000 });
+  assert.equal(child.status, 74, child.stderr);
+  return output;
+}
+test('staging write failures preserve the previous complete build and allow retry', () => {
+  const dir = fixture(), first = build({ root: dir }), before = snapshot(first.output);
+  changeFixture(dir);
+  const original = fs.writeFileSync; let writes = 0;
+  fs.writeFileSync = function(file, ...args) {
+    if (typeof file === 'string' && file.includes('.stage' + path.sep) && ++writes === 2) throw new Error('Synthetic staging write interruption');
+    return original.call(this, file, ...args);
+  };
+  try { assert.throws(() => build({ root: dir }), /Synthetic staging write interruption/); }
+  finally { fs.writeFileSync = original; }
+  assert.deepEqual(snapshot(first.output), before);
+  assert.equal(buildMetadata(first.output, '.transaction.json').length, 0);
+  assert.ok(buildMetadata(first.output, '.audit.json').some(file => JSON.parse(fs.readFileSync(file)).outcome === 'rolled-back'));
+  build({ root: dir });
+  assert.match(fs.readFileSync(path.join(first.output, 'skills/opc-team/scripts/opc-sample.cjs'), 'utf8'), /8/);
+});
+test('a failed first build can be retried without treating staging as user output', () => {
+  const dir = fixture(), output = path.join(dir, 'dist/opc-team'), original = fs.writeFileSync;
+  fs.writeFileSync = function(file, ...args) {
+    if (typeof file === 'string' && file.includes('.stage' + path.sep)) throw new Error('Synthetic first write interruption');
+    return original.call(this, file, ...args);
+  };
+  try { assert.throws(() => build({ root: dir }), /Synthetic first write interruption/); }
+  finally { fs.writeFileSync = original; }
+  assert.equal(fs.existsSync(output), false);
+  assert.equal(build({ root: dir }).output, output);
+});
+test('a failed commit rename restores the old directory before returning the error', () => {
+  const dir = fixture(), first = build({ root: dir }), before = snapshot(first.output), original = fs.renameSync;
+  changeFixture(dir);
+  fs.renameSync = function(from, to) {
+    if (String(from).endsWith('.stage') && path.resolve(to) === first.output) throw new Error('Synthetic commit rename interruption');
+    return original.apply(this, arguments);
+  };
+  try { assert.throws(() => build({ root: dir }), /Synthetic commit rename interruption/); }
+  finally { fs.renameSync = original; }
+  assert.deepEqual(snapshot(first.output), before);
+  build({ root: dir });
+});
+test('process exit between directory renames is recovered before validating new sources', () => {
+  const dir = fixture(), first = build({ root: dir }), before = snapshot(first.output);
+  changeFixture(dir);
+  const output = interruptedBuild(dir, 'backup');
+  assert.equal(fs.existsSync(output), false);
+  assert.equal(buildMetadata(output, '.transaction.json').length, 1);
+  const version = fs.readFileSync(path.join(dir, 'VERSION'));
+  write(dir, 'VERSION', 'invalid');
+  assert.throws(() => build({ root: dir }), /semantic version/);
+  assert.deepEqual(snapshot(output), before);
+  assert.equal(buildMetadata(output, '.transaction.json').length, 0);
+  write(dir, 'VERSION', version);
+  build({ root: dir });
+});
+test('process exit after promotion is confirmed without rewriting the committed files', () => {
+  const dir = fixture(); build({ root: dir }); changeFixture(dir);
+  const output = interruptedBuild(dir, 'promotion'), before = snapshot(output);
+  assert.equal(buildMetadata(output, '.transaction.json').length, 1);
+  build({ root: dir });
+  assert.deepEqual(snapshot(output), before);
+  assert.equal(buildMetadata(output, '.transaction.json').length, 0);
+  assert.equal(buildMetadata(output, '.backup').length, 0);
+});
+test('process exit before audit promotion does not let an old temporary file block recovery', () => {
+  const dir = fixture(); build({ root: dir }); changeFixture(dir);
+  const output = interruptedBuild(dir, 'audit'), before = snapshot(output);
+  const temporary = buildMetadata(output, '.tmp');
+  assert.equal(temporary.length, 1);
+  const original = fs.readFileSync(temporary[0]);
+  assert.equal(buildMetadata(output, '.transaction.json').length, 1);
+  build({ root: dir });
+  assert.deepEqual(snapshot(output), before);
+  assert.deepEqual(fs.readFileSync(temporary[0]), original);
+  assert.equal(buildMetadata(output, '.transaction.json').length, 0);
+});
+test('recovery preserves a manually modified backup and its unresolved transaction', () => {
+  const dir = fixture(); build({ root: dir }); changeFixture(dir);
+  const output = interruptedBuild(dir, 'backup'), backups = buildMetadata(output, '.backup');
+  assert.equal(backups.length, 1);
+  const protectedFile = path.join(backups[0], 'plugin.json'); fs.writeFileSync(protectedFile, 'Human recovery note');
+  assert.throws(() => build({ root: dir }), /recovery conflicts|preserved/);
+  assert.equal(fs.readFileSync(protectedFile, 'utf8'), 'Human recovery note');
+  assert.equal(buildMetadata(output, '.transaction.json').length, 1);
+  assert.equal(fs.existsSync(output), false);
+});
+test('another build cannot enter the output while staging holds its cooperative lock', () => {
+  const dir = fixture(), original = fs.writeFileSync; let competitor;
+  fs.writeFileSync = function(file, ...args) {
+    if (!competitor && typeof file === 'string' && file.includes('.stage' + path.sep)) {
+      const script = 'require(' + JSON.stringify(require.resolve('../../scripts/build-plugin.cjs')) + ').build({root:' + JSON.stringify(dir) + '})';
+      competitor = cp.spawnSync(process.execPath, ['-e', script], { encoding: 'utf8', windowsHide: true, timeout: 15000 });
+    }
+    return original.call(this, file, ...args);
+  };
+  try { build({ root: dir }); } finally { fs.writeFileSync = original; }
+  assert.equal(competitor.status, 1);
+  assert.match(competitor.stderr, /Another update holds/);
 });

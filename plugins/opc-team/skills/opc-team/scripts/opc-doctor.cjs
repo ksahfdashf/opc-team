@@ -8,7 +8,7 @@ const paths = require('./opc-paths.cjs');
 const MIN_NODE_MAJOR = 22;
 const MODULES = ['opc-approval.cjs', 'opc-lock.cjs', 'opc-paths.cjs', 'opc-plan-review.cjs',
   'opc-quality-redaction.cjs', 'opc-quality.cjs', 'opc-roster.cjs', 'opc-speech.cjs',
-  'opc-state.cjs', 'opc-visibility.cjs', 'opc-doctor.cjs'];
+  'opc-state.cjs', 'opc-visibility.cjs', 'opc-doctor.cjs', 'opc-relay.cjs'];
 function doctor(options = {}) {
   for (const key of Object.keys(options)) if (key !== 'project') throw Error('Unknown doctor option ' + key);
   const skillRoot = paths.resolve(__dirname, '..');

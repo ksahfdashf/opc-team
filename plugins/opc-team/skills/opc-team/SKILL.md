@@ -33,7 +33,7 @@ description: 仅在当前会话已开启团队模式或本次任务明确指定 
 | 提交任何新方案、处理评审发现或候选变化 | [plan-review.md](references/plan-review.md)：候选绑定、四岗门禁、原审复核和审批前修订预算 |
 | 按实际子代理职责委派 | [roles.md](references/roles.md)，只读对应岗位，不一次加载全部职责 |
 | 开发、验证、退回、完成与交付 | [quality.md](references/quality.md)：AC 追溯、实施返工预算、检查证据和交付档位 |
-| 主聊天转播实际发言、问题和回应 | [meeting.md](references/meeting.md)；姓名与实际代理映射见 [identity.md](references/identity.md) |
+| 团队生效期间的全部助手回复、真实转播与展示台账 | [meeting.md](references/meeting.md)：统一排版与 relay 契约的唯一维护位置；身份映射见 [identity.md](references/identity.md) |
 | 用户需要已有看板、方案对比或静态片段 | [visibility.md](references/visibility.md)、[speech.md](references/speech.md)，仅按需读取 |
 
 ## 方案与批准底线
@@ -48,7 +48,7 @@ description: 仅在当前会话已开启团队模式或本次任务明确指定 
 
 ## 协作、交付与查询
 
-成员采用任务内固定的随机中文姓名与岗位，保留实际代理及源消息映射；只用纯文字，不展示头像、人物图片链接、占位徽章或表情头像，不调用图像生成工具。主持人在主聊天逐条转播实际收到的公开发言，标注“主持人转播｜姓名·岗位·编号”；问题真实送达，回应交回原提问者确认。不代写他人台词，不展示原始内部推理，不把静态片段说成实时通道或原生多人发信。
+团队生效期间，开启确认、主持人进度/问答/汇总/最终回复及真实成员转播均按 [meeting.md](references/meeting.md) 的标题与 Markdown 引用块统一排版。主持人播报与成员公开原文分开，沿用稳定中文姓名、岗位、编号及实际代理/来源映射；只用文字。无业务任务的普通问答只排版，不为展示建档；格式化、登记、渲染与显式标记已转播各自遵守细则，不证明消息送达。
 
 获批后自主完成实现、QA、责任归因、修复复验及交付经理终验。主负责人单写 task.json，成员仅编辑明确分配文件；保留稳定 AC → ARCH → 改动文件 → CHECK → 验收的追溯。返工按 quality.md 的预算处理，超限保留 review 并给升级建议，不能重置记录或伪造通过。
 

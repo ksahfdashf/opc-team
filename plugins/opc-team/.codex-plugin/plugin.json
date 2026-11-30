@@ -1,6 +1,6 @@
 {
   "name": "opc-team",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Session-scoped software delivery with independent reviews, explicit approval and traceable verification.",
   "skills": "./skills/",
   "onboardingSkill": "./skills/opc-setup/SKILL.md",

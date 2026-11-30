@@ -380,7 +380,7 @@ function initTask(projectPath, options) {
     'tasks.md': '# 任务与归属\n\n尚未派工。由主负责人记录依赖、文件归属、实际状态和阻塞。\n',
     'test-report.md': '# 验证报告\n\n未执行验证。此文件的存在不代表测试通过。\n',
     'delivery.md': '# 交付记录\n\n尚未交付。完成时填写结果、实际验证及剩余事项。\n',
-    'prompt.md': '# 任务续接\n\n使用 $opc-team 续接任务：' + taskDir + '\n\n目标：' + task.goal + '\n\n先核对任务文档和当前代码，再决定下一步；不要仅凭旧状态推断运行中。\n'
+    'prompt.md': '# 任务续接\n\n使用 $opc-team:opc-team 续接任务：' + taskDir + '\n\n目标：' + task.goal + '\n\n先核对实际插件来源、任务文档和当前代码，再决定下一步；不要仅凭旧状态推断运行中。\n'
   };
   // Light tasks keep their acceptance and evidence documents, and create
   // supplementary discussion/handoff documents only when the task needs them.

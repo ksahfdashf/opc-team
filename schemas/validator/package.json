@@ -1,0 +1,7 @@
+{
+  "name": "opc-team-schema-checks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isolated development-only JSON Schema validator; not part of the plugin runtime.",
+  "dependencies": { "ajv": "8.17.1" }
+}

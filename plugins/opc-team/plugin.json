@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "opc-team",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Session-scoped software delivery with independent reviews, explicit approval and traceable verification.",
   "repository": "https://github.com/ksahfdashf/opc-team",
   "keywords": ["codex", "team-workflow", "review", "verification"],

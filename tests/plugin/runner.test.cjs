@@ -34,3 +34,24 @@ test('report paths cannot follow a junction back into plugin source', () => {
   fs.mkdirSync(production, { recursive: true }); fs.mkdirSync(path.dirname(alias), { recursive: true }); fs.symlinkSync(production, alias, process.platform === 'win32' ? 'junction' : 'dir');
   const result = run(f, '--output', path.join(alias, 'report.json')); assert.equal(result.status, 1); assert.match(JSON.parse(result.stdout).error, /links|junctions/); assert.equal(fs.existsSync(path.join(production, 'report.json')), false);
 });
+
+test('schema, validator metadata and documentation drift invalidate a green test run', () => {
+  for (const relative of ['schemas/agent-plugins/1.0.0/plugin.schema.json', 'schemas/validator/package.json', 'schemas/validator/package-lock.json', 'docs/VALIDATION.md']) {
+    const f = fixture("const fs=require('node:fs'),path=require('node:path');require('node:test')('tracked metadata drift',()=>fs.appendFileSync(path.resolve(__dirname,'../../'," + JSON.stringify(relative) + "),'changed'));");
+    const target = path.join(f.dir, relative); fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, '{}');
+    const result = run(f); assert.equal(result.status, 1, relative);
+    const report = JSON.parse(result.stdout); assert.equal(report.exitCode, 0); assert.equal(report.sourceStable, false);
+    assert.equal(report.success, false); assert.match(report.error, /source changed/i);
+  }
+});
+
+test('source snapshots include validation inputs without scanning installed dependencies', () => {
+  const f = fixture("require('node:test')('pass',()=>{});");
+  for (const relative of ['schemas/agent-plugins/1.0.0/source.json', 'schemas/validator/package.json', 'schemas/validator/package-lock.json', 'schemas/validator/node_modules/fixture/index.js']) {
+    const target = path.join(f.dir, relative); fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, '{}');
+  }
+  const tracked = require(f.runner).trackedFiles([]);
+  assert.ok(tracked.includes(path.join(f.dir, 'schemas/agent-plugins/1.0.0/source.json')));
+  assert.ok(tracked.includes(path.join(f.dir, 'schemas/validator/package-lock.json')));
+  assert.ok(!tracked.some(file => file.includes('node_modules')));
+});

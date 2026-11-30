@@ -83,6 +83,13 @@ test('create a build task with twelve documents and no invented completion', fun
   assert.equal(state.readTask(taskDir).task.title, '中文任务');
 });
 
+test('generated handoff uses the qualified plugin entry and checks its actual source', function () {
+  const prompt = fs.readFileSync(path.join(taskDir, 'prompt.md'), 'utf8');
+  assert.ok(prompt.includes('$opc-team:opc-team'), prompt);
+  assert.doesNotMatch(prompt, /\$opc-team(?=\s)/);
+  assert.match(prompt, /插件来源/);
+});
+
 test('light tasks create eight core files without reducing the independent review gate', function () {
   const result = state.initTask(project, { '--title': 'Light fixture', '--goal': 'Less paperwork with the same approval gate',
     '--id': 'light-documents', '--mode': 'build', '--quality-profile': 'light' });

@@ -338,6 +338,21 @@ function freshness(d, task, c, requiredFiles = [], context) {
   if (context) context.checks.set(c.id, error);
   return error;
 }
+function assertReturnCheckIsNew(item, check) {
+  assert(['qa', 'delivery'].includes(check.stage), 'Return resolution requires QA/delivery evidence');
+  if (item.checkIdsAtReturn !== undefined) {
+    const ids = item.checkIdsAtReturn;
+    assert(Array.isArray(ids) && ids.every(id => CHECK_ID.test(id)) && new Set(ids).size === ids.length, 'Return check history snapshot is invalid');
+    // CHECK ids are immutable. A snapshot makes this ordering independent of
+    // timestamp precision, equal timestamps and wall-clock adjustments.
+    assert(!ids.includes(check.id), 'Resolution check must be recorded after the return');
+  } else {
+    // Existing schema-1 returns have no ID snapshot. Preserve their history,
+    // but require strictly later dated evidence; missing/equal dates fail closed.
+    assert(iso(item.at) && iso(check.observedAt) && Date.parse(check.observedAt) > Date.parse(item.at),
+      'Legacy resolution check must be recorded after the return; run a new check when ordering cannot be established');
+  }
+}
 
 function validationContext(td, task, ledger) {
   const files = new Map(), checks = new Map();
@@ -392,9 +407,12 @@ function qualityDiagnostic(message) {
 }
 
 function init(d, o) {
-  const td = taskDirOf(d); loadTask(td); assert(!fs.existsSync(ledgerPath(td)), 'quality.json already exists');
-  const q = emptyLedger(o['--profile'] || 'standard');
-  writeLedger(td, q); return summary(td, q, 'created');
+  const td = taskDirOf(d); loadTask(td); const done = lock(td);
+  try {
+    assert(!fs.existsSync(ledgerPath(td)), 'quality.json already exists');
+    const q = emptyLedger(o['--profile'] || 'standard');
+    writeLedger(td, q); return summary(td, q, 'created');
+  } finally { done(); }
 }
 function setRequirement(d, o) {
   const td = taskDirOf(d), task = loadTask(td), done = lock(td);
@@ -555,7 +573,7 @@ function recordReturn(d, o) {
     assert(q.status !== 'blocked-review', 'Quality is blocked-review; no further automatic rework');
     assert(q.requirements.some(x => x.id === o['--ref']), 'Return ref must identify a current AC id');
     const attempt = q.returns.filter(x => x.owner === stage).length + 2;
-    q.reworkCount += 1; q.returns.push({ id: 'RETURN-' + String(q.returns.length + 1).padStart(3, '0'), code, owner: OWNER[code], stage, ref: o['--ref'], evidence: o['--evidence'], fix: o['--fix'], status: 'open', approvalWasCurrent: buildReturn, planHash: currentTask.approval ? currentTask.approval.planHash : null, planVersion: currentTask.approval ? currentTask.approval.planVersion : null, at: new Date().toISOString() });
+    q.reworkCount += 1; q.returns.push({ id: 'RETURN-' + String(q.returns.length + 1).padStart(3, '0'), code, owner: OWNER[code], stage, ref: o['--ref'], evidence: o['--evidence'], fix: o['--fix'], status: 'open', approvalWasCurrent: buildReturn, checkIdsAtReturn: q.checks.map(check => check.id), planHash: currentTask.approval ? currentTask.approval.planHash : null, planVersion: currentTask.approval ? currentTask.approval.planVersion : null, at: new Date().toISOString() });
     if (buildReturn) {
       const latestTask = loadTask(td);
       assert(planCurrent(td, latestTask) && latestTask.approval.planHash === currentTask.approval.planHash && latestTask.approval.planVersion === currentTask.approval.planVersion && latestTask.approval.planReviewFingerprint === currentTask.approval.planReviewFingerprint, 'Build return approval changed before recording; no legacy return may be created');
@@ -597,6 +615,7 @@ function resolveReturn(d, o) {
     const requirement = q.requirements.find(x => x.id === item.ref);
     const c = q.checks.find(x => x.id === o['--check']);
     assert(c && requirement && requirement.checkIds.includes(c.id), 'Resolution check must belong to the returned requirement');
+    assertReturnCheckIsNew(item, c);
     assert(o['--summary'], 'Resolution summary is required');
     const error = freshness(td, task, c, requirement.files); assert(!error, error);
     item.status = 'resolved'; item.resolution = { checkId: c.id, summary: o['--summary'], at: new Date().toISOString() };
@@ -667,6 +686,10 @@ function check(d, o) {
         const requirement = q.requirements.find(r => r.id === item.ref);
         const check = q.checks.find(c => c.id === (item.resolution && item.resolution.checkId));
         if (!check || !requirement || !requirement.checkIds.includes(check.id) || freshness(td, task, check, requirement.files, context)) errors.push(item.id + ' resolution evidence is missing or stale');
+        else {
+          try { assertReturnCheckIsNew(item, check); }
+          catch (error) { errors.push(item.id + ': ' + error.message); }
+        }
       }
     }
   }
