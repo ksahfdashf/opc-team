@@ -1,10 +1,12 @@
 {
   "name": "opc-team-plugin-workspace",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "license": "UNLICENSED",
   "description": "Development and distribution workspace for the OPC Team Codex plugin.",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "prepare:validation": "npm ci --prefix schemas/validator --ignore-scripts --no-audit --no-fund --cache test-results/npm-cache",
     "validate": "node scripts/validate-plugin.cjs && node scripts/validate-schema.cjs && node scripts/validate-docs.cjs",
@@ -16,6 +18,8 @@
     "build": "node scripts/build-plugin.cjs",
     "pack:plugin": "node scripts/pack-plugin.cjs",
     "doctor": "node plugins/opc-team/skills/opc-team/scripts/opc-doctor.cjs",
-    "audit:upstream": "node scripts/audit-upstream.cjs"
+    "audit:upstream": "node scripts/audit-upstream.cjs",
+    "validate:submission": "node scripts/validate-submission.cjs",
+    "validate:codex": "node scripts/validate-submission.cjs --profile codex"
   }
 }

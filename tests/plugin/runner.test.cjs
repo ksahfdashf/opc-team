@@ -36,7 +36,7 @@ test('report paths cannot follow a junction back into plugin source', () => {
 });
 
 test('schema, validator metadata and documentation drift invalidate a green test run', () => {
-  for (const relative of ['schemas/agent-plugins/1.0.0/plugin.schema.json', 'schemas/validator/package.json', 'schemas/validator/package-lock.json', 'docs/VALIDATION.md']) {
+  for (const relative of ['schemas/agent-plugins/1.0.0/plugin.schema.json', 'schemas/validator/package.json', 'schemas/validator/package-lock.json', 'docs/VALIDATION.md', 'CONTRIBUTING.md', 'SECURITY.md', 'SUPPORT.md', 'CODE_OF_CONDUCT.md', '.github/ISSUE_TEMPLATE/bug_report.yml', '.github/pull_request_template.md']) {
     const f = fixture("const fs=require('node:fs'),path=require('node:path');require('node:test')('tracked metadata drift',()=>fs.appendFileSync(path.resolve(__dirname,'../../'," + JSON.stringify(relative) + "),'changed'));");
     const target = path.join(f.dir, relative); fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, '{}');
     const result = run(f); assert.equal(result.status, 1, relative);

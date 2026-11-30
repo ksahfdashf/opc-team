@@ -37,7 +37,7 @@ function walk(directory) {
   visit(directory); return files;
 }
 function allowed(relative) {
-  if (['plugin.json', '.codex-plugin/plugin.json', 'provenance.json', 'LICENSE'].includes(relative)) return true;
+  if (['plugin.json', '.codex-plugin/plugin.json', 'provenance.json', 'LICENSE', 'assets/opc-team.svg'].includes(relative)) return true;
   if (!/^skills\/[a-z0-9-]+\//.test(relative)) return false;
   const inner = relative.split('/').slice(2).join('/');
   return inner === 'SKILL.md' || inner === 'agents/openai.yaml' ||

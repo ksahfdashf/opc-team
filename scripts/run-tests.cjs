@@ -25,9 +25,9 @@ function collect(directory) {
   return files;
 }
 function trackedFiles(tests, packageRoot = base) {
-  const dirs = ['plugins/opc-team', 'scripts', 'tests/core', 'tests/plugin', 'tests/portability', '.agents/plugins', '.github/workflows', 'docs', 'schemas/agent-plugins'];
+  const dirs = ['plugins/opc-team', 'scripts', 'tests/core', 'tests/plugin', 'tests/portability', '.agents/plugins', '.github', 'docs', 'schemas/agent-plugins'];
   const files = dirs.flatMap(directory => collect(path.join(packageRoot, directory)));
-  const roots = ['VERSION', 'package.json', 'README.md', 'LICENSE', 'schemas/validator/package.json', 'schemas/validator/package-lock.json'].map(name => path.join(packageRoot, name)).filter(file => fs.existsSync(file));
+  const roots = ['VERSION', 'package.json', 'README.md', 'LICENSE', 'CONTRIBUTING.md', 'SECURITY.md', 'SUPPORT.md', 'CODE_OF_CONDUCT.md', 'schemas/validator/package.json', 'schemas/validator/package-lock.json'].map(name => path.join(packageRoot, name)).filter(file => fs.existsSync(file));
   return [...new Set([...files, ...tests, ...roots])].sort();
 }
 function snapshot(files) { return Object.fromEntries(files.map(file => [file, sha256(file)])); }

@@ -1,5 +1,29 @@
 # 验证记录与边界
 
+## 1.1.1 Codex 与 GitHub 补充
+
+日期：2026-11-30。本轮为本地开发补充，实施基线 bc94122b398e49020ea7d7b3a4b37c1cc0c3ab76；范围和验收追溯见 [实施记录](COMPLIANCE-IMPLEMENTATION-20261130.md)。用户明确保留 UNLICENSED，发布者名称待用户另行填写，私密联系尚未建立，详见 [公开准备状态](PUBLICATION-READINESS.md)。
+
+已实际执行的分层检查：基础结构通过，36 个包输入、2 个技能、71 条包内链接；固定官方 portable Schema 通过，8 个非法清单负例全部被拒绝；文档检查通过，29 文件、162 条本地链接、33 个锚点。公共提交入口实际退出 1，仅缺 compatibility.author.name 以及 selected／compatibility 的 interface.developerName；Codex profile 退出 1，缺 compatibility.author.name。这是用户留待填写身份的真实阻断，不是公共就绪通过。初次证据保存在 test-results/compliance-validation-20261130.json。
+
+首轮 Windows／Node 24.18.0 全量实际为 283 项：276 通过、1 失败、6 跳过，sourceStable=true，耗时 272142ms；报告与事件日志为 test-results/compliance-node24-20261130.json／.jsonl。失败是当前 provenance.pluginVersion 测试仍写死 1.1.0，实际源码版本已正确为 1.1.1。首轮报告保留，不覆盖、不改成通过。6 项跳过为 2 项本机文件符号链接权限不足和 4 项 macOS／POSIX 专属检查。
+
+独立 QA 发现并闭环两项：
+
+- QA-COMP-001：严格 SVG 校验曾接受无命名空间、缺路径参数和非数值属性。已要求正确 xmlns、完整有限数值和受控 M/L/H/V/Z 线性路径；复杂曲线／弧等本包不用的语法明确拒绝。原 QA 原上下文以 13 负例和 2 正例独立复验通过，原始三例全部拒绝；真实图标字节未改动。
+- QA-COMP-002：仅将当前 pluginVersion 断言改为读取 VERSION，保留 3.6.0／3.6.1 来源及摘要断言；原 QA 独立执行对应单项，1/1 通过。工程修复后 submission＋upstream 定向 25/25 通过。
+
+最终集中回归、兼容性、校验和产物检查使用新的机器报告：
+
+- test-results/compliance-final-node24-20261130.json 与 .jsonl：最终完整回归，以实际 success、counts、sourceStable、失败和跳过为准。
+- test-results/compliance-final-node22-targeted-20261130.json 与 .jsonl：最低支持主版本的定向兼容检查，不能冒称 Node 22 全量。
+- test-results/compliance-final-validation-20261130.json：最终分层检查及构建／打包命令的实际结果。
+- test-results/compliance-artifacts-20261130.json：独立原生 tar 解包、源码／构建／ZIP 字节和清单摘要、旧 ZIP／侧车、许可证及历史 provenance 的核对。
+
+上述路径由真实执行生成；报告不存在、失败或来源不稳定时不能视为通过。本页保留首轮失败和修复经过，不预填最终机器结果。最终 ZIP 目标为 dist/opc-team-1.1.1.zip；需按实际产物报告核对字节和 SHA-256。报告和 dist 均被 Git 忽略，不进入插件源码包。
+
+本轮没有 Desktop 干净安装、macOS 实机、真实多代理业务验收、远端 CI、私密报告入口启用、平台身份验证、官方扫描、审核或发布的通过证据；CLI、离线回归、Schema 和 ZIP 均不能代替这些事实。
+
 ## 1.1.0 与基础 3.6.1 对齐
 
 1.1.0 的变更、维护审计入口与验证层次见 [本轮对齐说明](UPSTREAM-361-20261130.md)。本版本使用新的 test-results/upstream361-20261130-* 报告路径保存实际结果，不覆盖下面的历史证据；测试数量、跳过、源码摘要和产物摘要均以对应新报告为准。

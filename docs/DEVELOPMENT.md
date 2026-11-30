@@ -2,6 +2,8 @@
 
 本页面向维护 OPC Team 的开发人员，保留原有技术说明。普通用户请先阅读[首页使用步骤](../README.md)。
 
+当前目标是 **1.1.1 本地开发补充版**，不代表公开发行就绪。用户本轮明确保留 `UNLICENSED`，发布者名称由用户另行填写；身份、第三方授权、私密联系和公开发行状态统一见 [发布准备状态](PUBLICATION-READINESS.md)。
+
 面向 Codex 的多代理软件协作插件，将需求分析、独立评审、方案确认、开发、测试与交付组织为可追溯的工作流。
 
 你负责目标与关键决策，主代理负责协调产品、架构、工程和 QA 等真实子代理，在授权范围内推进实现、验证、修复与交付。每项需求都能关联到设计、改动文件、检查证据和最终验收结论。
@@ -65,27 +67,25 @@
 
 ## 安装
 
-### 从 GitHub 安装
+### 桌面端本地 marketplace
 
-在终端中添加插件市场并安装插件：
+取得相应授权的源码后，在支持本地 marketplace 的桌面客户端中打开仓库项目；仓库已有 `.agents/plugins/marketplace.json`，其插件路径相对仓库根解析。重启桌面应用，在 Plugins Directory 选择 **OPC Team 插件市场**，安装／启用**标识为 `opc-team` 的 OPC Team 插件**，然后在实际业务项目中新建聊天，运行首次设置。
 
-```sh
-codex plugin marketplace add ksahfdashf/opc-team
-codex plugin add opc-team@opc-team-marketplace
-```
+官方当前将本地 marketplace 作为开发、测试和团队分发来源，与公共插件目录分开；本轮尚未完成真实桌面安装与完整业务验收。步骤依据 [OpenAI 插件打包与本地 marketplace 文档](https://developers.openai.com/plugins/build/plugins)。
 
-也可以在添加市场后，通过 Codex 的 `/plugins` 界面选择 **OPC Team 插件市场**，安装 **OPC 软件团队**。访问私有仓库时需要相应的读取权限。
+### CLI 注册来源与桌面安装分开
 
-### 从本地源码安装
-
-在本仓库根目录执行：
+维护者可在仓库根用 CLI 注册来源，但该结果不证明桌面 UI 已安装或启用：
 
 ```sh
 codex plugin marketplace add .
-codex plugin add opc-team@opc-team-marketplace
 ```
 
-安装完成后开启新聊天，并运行首次设置。
+Windows 命令提示符中可使用 `codex.cmd`。注册后仍须在支持的桌面应用 Plugins Directory 中完成安装，并在新聊天核对加载来源。当前不把 `codex plugin add` 当作桌面安装验收步骤。
+
+本地 marketplace 安装使用客户端管理的缓存副本，不能只改源文件就假定现有会话已更新。修改后更新该 marketplace 指向的插件目录，刷新／重装本地插件并重启客户端，再从新会话验证；客户端具体刷新能力以实际版本为准。不手工覆盖未知缓存或全局技能。
+
+只有在仓库访问和分发授权确认后，才考虑由维护者注册 Git 来源；当前不将远端地址、GitHub 安装或可见性描述为已核验成功。CLI 隔离检查、桌面 UI 安装和真实多代理业务验收分别留证。
 
 ### 旧版全局技能迁移
 
@@ -294,6 +294,24 @@ npm test -- --output test-results/local-run.json --log test-results/local-events
 
 开发校验依赖固定在 `schemas/validator/package-lock.json`；安装时禁用生命周期脚本，使用被忽略的 `test-results/npm-cache/` 缓存，插件运行与分发不依赖这些目录。可用 `npm run validate:plugin`、`npm run validate:schema`、`npm run validate:docs` 分别检查各层。完整测试包含 Schema 回归，缺少开发依赖时会给出准备指引，不将缺失当作通过。
 
+### 公开提交准备检查
+
+仓库另有两种严格的提交准备检查入口：
+
+```sh
+# 默认 public 配置，检查公共目录提交资料
+npm run validate:submission
+
+# Codex 配置，等同于 --profile codex
+npm run validate:codex
+```
+
+默认 public 配置检查公共目录所需的展示与发布信息；codex 配置检查相应 Codex 提交信息，两个入口均严格检查适用的真实发布者资料。它们不是本地开发基础 `npm run validate` 的替代，也不等于真实门户审核。当前用户尚未填写发布者真实名称，提交准备检查会将该信息识别为未就绪；实际退出码和发现以真实运行记录为准，不在此预填结果。提交准备未通过不等于基础结构／Schema／文档校验失败。
+
+CI 另提供手动公共准备检查 `public_readiness` job，供维护者在准备提交时显式运行；不以普通矩阵完成或手动 job 配置存在证明该门禁已通过。真实触发与结果查看相应工作流记录。
+
+本轮保留 UNLICENSED 是用户明确决定；不得为了让提交检查变绿而伪造身份、联系或改成未经授权的开源许可。具体未决项见 [公开发布准备状态](PUBLICATION-READINESS.md)。
+
 ## 目录结构
 
 ```text
@@ -325,15 +343,18 @@ dist/                            本地构建目录、ZIP 与校验文件
 - [验证记录](VALIDATION.md)
 - [可靠性修复与复查方法](RELIABILITY-20261129.md)
 - [发布说明](RELEASING.md)
+- [公开发布准备状态](PUBLICATION-READINESS.md)
+- [贡献指南](../CONTRIBUTING.md)、[支持说明](../SUPPORT.md)、[安全政策](../SECURITY.md)与[行为准则](../CODE_OF_CONDUCT.md)
 
 ## 贡献
 
-欢迎通过 Issue 提交问题、使用反馈和功能建议，通过 Pull Request 提交改进。
+贡献入口与授权边界统一见 [CONTRIBUTING.md](../CONTRIBUTING.md)，普通使用问题见 [SUPPORT.md](../SUPPORT.md)。仓库提供 Issue 和 PR 模板；远端入口可访问性仍须实际确认。
 
 - 问题报告请包含操作系统、Node.js 与 Codex 版本、复现步骤及脱敏后的日志。
 - 功能或行为变更请补充相应测试与文档。
 - 提交前运行 `npm run validate` 和 `npm test`。
 - 请勿提交访问令牌、账号信息、个人路径或业务项目数据。
+- 未修复漏洞不得通过公开 Issue 或 PR 披露；私密报告能力当前未就绪，具体见 [SECURITY.md](../SECURITY.md)。
 
 ## 上游基线核对
 
@@ -347,4 +368,4 @@ npm run audit:upstream -- --source <upstream-project-root>
 
 ## 许可证
 
-当前许可证状态为 `UNLICENSED`，尚未选择开源许可证。使用、修改或再分发本项目代码须取得相应权利人的授权，具体说明见 [LICENSE](../LICENSE)。
+用户本轮明确决定暂不确定最终开源许可，继续保持 `UNLICENSED`。使用、修改或再分发本项目代码须取得相应权利人的授权，具体见 [LICENSE](../LICENSE)。社区文件和本地开发包不改变授权；未来如由权利人另行决定许可，须同步完整正文、版权信息、元数据及实际第三方义务。

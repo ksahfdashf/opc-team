@@ -4,11 +4,36 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      public_readiness:
+        description: Run blocking public-readiness checks after supplying the publisher name
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
 
 jobs:
+  public-readiness:
+    name: Public submission readiness (explicit manual check)
+    if: github.event_name == 'workflow_dispatch' && inputs.public_readiness
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Install locked development-only schema validator
+        run: npm ci --prefix schemas/validator --ignore-scripts --no-audit --no-fund
+      - name: Require the pinned official portable schema
+        run: node scripts/validate-schema.cjs
+      - name: Require complete real public metadata (no warnings accepted)
+        run: node scripts/validate-submission.cjs
   validate:
     name: ${{ matrix.os }} / Node ${{ matrix.node }}
     runs-on: ${{ matrix.os }}

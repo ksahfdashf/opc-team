@@ -75,9 +75,14 @@ function documents(root) {
       else if (entry.isFile() && /\.md$/i.test(file)) found.push(file);
     }
   }
-  const readme = path.join(root, 'README.md');
-  if (fs.existsSync(readme)) { if (fs.lstatSync(readme).isSymbolicLink()) throw Error('README may not be a symbolic link'); found.push(readme); }
-  walk(path.join(root, 'docs')); walk(path.join(root, 'plugins/opc-team/skills'));
+  for (const name of ['README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'SUPPORT.md', 'CODE_OF_CONDUCT.md']) {
+    const file = path.join(root, name);
+    if (!fs.existsSync(file)) continue;
+    const info = fs.lstatSync(file);
+    if (info.isSymbolicLink() || !info.isFile()) throw Error('Community documentation must be an ordinary file: ' + name);
+    found.push(file);
+  }
+  walk(path.join(root, 'docs')); walk(path.join(root, '.github')); walk(path.join(root, 'plugins/opc-team/skills'));
   return found;
 }
 function validateDocs(input = ROOT) {
@@ -102,7 +107,7 @@ function validateDocs(input = ROOT) {
       } catch (error) { errors.push({ file: path.relative(root, file).split(path.sep).join('/'), line: link.line, target, message: error.message }); }
     }
   }
-  return { check: 'README, docs and skill Markdown local links and heading anchors', passed: errors.length === 0, files: files.length, localLinks, anchorsChecked, errors };
+  return { check: 'README, community, GitHub, docs and skill Markdown local links and heading anchors', passed: errors.length === 0, files: files.length, localLinks, anchorsChecked, errors };
 }
 function main(argv) {
   if (argv.length === 1 && argv[0] === '--help') return console.log('node scripts/validate-docs.cjs [--root WORKSPACE]');

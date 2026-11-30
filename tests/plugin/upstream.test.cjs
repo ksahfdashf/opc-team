@@ -52,7 +52,7 @@ test('fixed 3.6.1 review keeps all 19 original 3.6.0 import records and both has
   const value = JSON.parse(fs.readFileSync(path.join(ROOT, PROVENANCE), 'utf8'));
   assert.equal(value.runtimeSourceVersion, '3.6.0'); assert.equal(value.importedFiles.length, 19);
   assert.equal(hash(JSON.stringify(value.importedFiles)), '60aec59354b15f39ef3def9b5b80ab23e58ebb8e934ccfe5c334702cae655f5a');
-  assert.equal(value.pluginVersion, '1.1.0'); assert.equal(value.reviewedUpstream.version, '3.6.1');
+  assert.equal(value.pluginVersion, fs.readFileSync(path.join(ROOT, 'VERSION'), 'utf8').trim()); assert.equal(value.reviewedUpstream.version, '3.6.1');
   assert.equal(value.reviewedUpstream.versionFile.path, 'VERSION');
   assert.match(value.hashMeaning, /originals before plugin adaptation/); assert.match(value.reviewedUpstream.hashMeaning, /original upstream bytes/);
   for (const relative of ['scripts/opc-relay.cjs', 'scripts/opc-relay.test.cjs']) assert.ok(value.reviewedUpstream.files.some(entry => entry.path === 'skill/opc-team/' + relative && entry.classification === 'plugin-adapted'));
