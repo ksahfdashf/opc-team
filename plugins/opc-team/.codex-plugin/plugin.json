@@ -1,6 +1,6 @@
 {
   "name": "opc-team",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Session-scoped software delivery with independent reviews, explicit approval and traceable verification.",
   "repository": "https://github.com/ksahfdashf/opc-team",
   "keywords": [
@@ -34,7 +34,7 @@
     "com.openai": {
       "onboardingSkill": "./skills/opc-setup/SKILL.md",
       "publication": {
-        "release_notes": "Add desktop-only metadata, listing text, original icons, and separate public-readiness validation. Publisher identity remains to be supplied before public submission.",
+        "release_notes": "Add task-bound audited relay obligations, phase and delivery gates, and a controlled adapter runtime while preserving plugin portability and quality protections. A native Codex delivery adapter is not included.",
         "translations": {
           "zh-CN": {
             "subtitle": "方案评审、明确批准与可追溯的软件交付",

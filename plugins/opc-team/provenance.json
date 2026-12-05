@@ -1,7 +1,7 @@
 {
   "runtimeSourceVersion": "3.6.0",
   "sourceProject": "Codex OPC Tool",
-  "pluginVersion": "1.1.1",
+  "pluginVersion": "1.2.0",
   "hashMeaning": "upstreamSha256 identifies imported originals before plugin adaptation, not the final files. Use the generated build manifest and ZIP SHA-256 for release integrity.",
   "importedFiles": [
     {
@@ -89,14 +89,14 @@
   ],
   "runtimeSourceVersionMeaning": "runtimeSourceVersion and importedFiles are the immutable original 3.6.0 import history, not the current review or final plugin file hashes.",
   "reviewedUpstream": {
-    "version": "3.6.1",
-    "reviewedAt": "2026-11-30",
+    "version": "3.7.0",
+    "reviewedAt": "2026-12-05",
     "importedRoot": "skill/opc-team",
-    "scope": "Re-review the 19 original imports, relay runtime and relay regression source, plus the intentionally excluded global installation integration. This is not a claim to import every upstream repository file.",
+    "scope": "Re-review the original 3.6.0 imports, legacy relay, 3.7.0 audited obligations and controlled runtime, state-gate regressions, and role responsibilities. Global installation integration is intentionally excluded; historical reports and fixtures are outside the imported runtime.",
     "hashMeaning": "Every upstreamSha256 below hashes original upstream bytes. Registered plugin adaptations intentionally have no pinned output digest here; build manifests and ZIP checksums cover final plugin output without provenance self-reference.",
     "versionFile": {
       "path": "VERSION",
-      "upstreamSha256": "de58d841bd709aa85a66ecc500dfbb48e7c207e84c399e30e751e8ccad6e8c9b"
+      "upstreamSha256": "84746b20a3a72f6ff85a629706e50507c1bd200907456b76dd808a2a5ca0efba"
     },
     "files": [
       {
@@ -129,7 +129,7 @@
       },
       {
         "path": "skill/opc-team/scripts/opc-quality.cjs",
-        "upstreamSha256": "415ceaf8d7f878412c3983d9adec57dc1d6ebb5886204f11ff991fb08b40ecc0",
+        "upstreamSha256": "2749f628ac37ba9179e8d5cffb022dcd5136a18d633130b94debb2a42152352a",
         "classification": "plugin-adapted",
         "pluginPath": "plugins/opc-team/skills/opc-team/scripts/opc-quality.cjs",
         "reason": "Retain plugin path resolution and quality lifecycle protections."
@@ -150,7 +150,7 @@
       },
       {
         "path": "skill/opc-team/scripts/opc-state.cjs",
-        "upstreamSha256": "3684a2dbd022d9b30d929083434319c58d9f6884f52e99ea3ba61825bbc955fc",
+        "upstreamSha256": "6f7aff03db2173784baf81f8aeb16adee7ea75dbbcd69b8549363fd8ab9a1a72",
         "classification": "plugin-adapted",
         "pluginPath": "plugins/opc-team/skills/opc-team/scripts/opc-state.cjs",
         "reason": "Retain plugin paths, initialization concurrency and state protections."
@@ -167,14 +167,14 @@
         "upstreamSha256": "3eb7e71328cbc8c4dd42479b6cbe1bb2403dd00e4bb39e5eb665bea533e5a775",
         "classification": "plugin-adapted",
         "pluginPath": "plugins/opc-team/skills/opc-team/references/identity.md",
-        "reason": "Integrate the 3.6.1 session-wide presentation protocol while preserving fully qualified plugin entries, loaded-skill paths and read-only plugin cache boundaries."
+        "reason": "Integrate the current presentation and task-bound relay protocol while preserving fully qualified plugin entries, loaded-skill paths and read-only plugin cache boundaries."
       },
       {
         "path": "skill/opc-team/references/meeting.md",
-        "upstreamSha256": "ee33703c4ec2881d4d5046547e17f7790135f1daed3e2bd2020ef9266f087c4e",
+        "upstreamSha256": "b57c882b78a66c738a273df880d9a0d707a1c9bef70a4e45a61191d15f712b81",
         "classification": "plugin-adapted",
         "pluginPath": "plugins/opc-team/skills/opc-team/references/meeting.md",
-        "reason": "Integrate the 3.6.1 session-wide presentation protocol while preserving fully qualified plugin entries, loaded-skill paths and read-only plugin cache boundaries."
+        "reason": "Integrate the current presentation and task-bound relay protocol while preserving fully qualified plugin entries, loaded-skill paths and read-only plugin cache boundaries."
       },
       {
         "path": "skill/opc-team/references/plan-review.md",
@@ -195,28 +195,28 @@
         "upstreamSha256": "294053176a9795acfb02f0101f7fc5f052504e69fd6a380f7a17e64fca0d0519",
         "classification": "plugin-adapted",
         "pluginPath": "plugins/opc-team/skills/opc-team/references/speech.md",
-        "reason": "Integrate the 3.6.1 session-wide presentation protocol while preserving fully qualified plugin entries, loaded-skill paths and read-only plugin cache boundaries."
+        "reason": "Integrate the current presentation and task-bound relay protocol while preserving fully qualified plugin entries, loaded-skill paths and read-only plugin cache boundaries."
       },
       {
         "path": "skill/opc-team/references/visibility.md",
-        "upstreamSha256": "562912e11168d85fafc2c3f9d39337201fab0f979c52a0b8349dd420ba5972f6",
+        "upstreamSha256": "b9a0d2c42985cf8db4c2517fed4d470539b01b8e9523acfd6f90288886784289",
         "classification": "plugin-adapted",
         "pluginPath": "plugins/opc-team/skills/opc-team/references/visibility.md",
-        "reason": "Integrate the 3.6.1 session-wide presentation protocol while preserving fully qualified plugin entries, loaded-skill paths and read-only plugin cache boundaries."
+        "reason": "Integrate the current presentation and task-bound relay protocol while preserving fully qualified plugin entries, loaded-skill paths and read-only plugin cache boundaries."
       },
       {
         "path": "skill/opc-team/references/workflow.md",
-        "upstreamSha256": "ca295bcb58bcb17d4d33041730d7f0cf5a5b2aee6a3a94c32aeef5388a614cec",
+        "upstreamSha256": "2874541f62ee9149dc13279292503e8baacfe127e522aeb282ea007d5acb75e2",
         "classification": "plugin-adapted",
         "pluginPath": "plugins/opc-team/skills/opc-team/references/workflow.md",
-        "reason": "Integrate the 3.6.1 session-wide presentation protocol while preserving fully qualified plugin entries, loaded-skill paths and read-only plugin cache boundaries."
+        "reason": "Integrate the current presentation and task-bound relay protocol while preserving fully qualified plugin entries, loaded-skill paths and read-only plugin cache boundaries."
       },
       {
         "path": "skill/opc-team/SKILL.md",
-        "upstreamSha256": "58c07d08be55f0d474d186fbea7b11894c0e78a418daca01f46c1e95240133d8",
+        "upstreamSha256": "6436513127bb47c36779a2b7c98e6fbe88516fc2ca985af5e228371d91154ad1",
         "classification": "plugin-adapted",
         "pluginPath": "plugins/opc-team/skills/opc-team/SKILL.md",
-        "reason": "Integrate the 3.6.1 session-wide presentation protocol while preserving fully qualified plugin entries, loaded-skill paths and read-only plugin cache boundaries."
+        "reason": "Integrate the current presentation and task-bound relay protocol while preserving fully qualified plugin entries, loaded-skill paths and read-only plugin cache boundaries."
       },
       {
         "path": "skill/opc-team/agents/openai.yaml",
@@ -251,6 +251,100 @@
         "upstreamSha256": "e7c0b00daf92cc98e134e7449284670695eb25ee3c7f47401d900a1ba9cb0f1f",
         "classification": "excluded",
         "reason": "Global installation and routing mutation is outside the explicitly loaded, independently distributed plugin runtime."
+      },
+      {
+        "path": "skill/opc-team/scripts/opc-relay-control.cjs",
+        "upstreamSha256": "8e43febf44e262a7a7a1badf3292b3e7d607597fe8c4adad413ddea3ba360138",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/scripts/opc-relay-control.cjs",
+        "reason": "Port audited relay behavior and isolated regression coverage through plugin path resolution and retained runtime safeguards."
+      },
+      {
+        "path": "skill/opc-team/scripts/opc-relay-runtime.cjs",
+        "upstreamSha256": "10b4bfc3e79a0df0f53193b8fded543dce351b814bc9f180b06c9146195f65ba",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/scripts/opc-relay-runtime.cjs",
+        "reason": "Port the controlled adapter runtime and isolated regressions; retain plugin path safeguards and enforce trusted public-event and complete dispatch receipt provenance before publication or strict commit."
+      },
+      {
+        "path": "skill/opc-team/scripts/opc-relay-control.test.cjs",
+        "upstreamSha256": "c66a9929a6cd2deb88e052a97ece94fe19999e98902d6435a40545879007fecd",
+        "classification": "plugin-adapted",
+        "pluginPath": "tests/core/opc-relay-control.test.cjs",
+        "reason": "Port audited relay behavior and isolated regression coverage through plugin path resolution and retained runtime safeguards."
+      },
+      {
+        "path": "skill/opc-team/scripts/opc-relay-runtime.test.cjs",
+        "upstreamSha256": "05415a58070b3bc61340ca321000e34d03b14708deafbd7b59493aec40539064",
+        "classification": "plugin-adapted",
+        "pluginPath": "tests/core/opc-relay-runtime.test.cjs",
+        "reason": "Port the controlled adapter runtime and isolated regressions; retain plugin path safeguards and enforce trusted public-event and complete dispatch receipt provenance before publication or strict commit."
+      },
+      {
+        "path": "tests/relay-state-gates.test.cjs",
+        "upstreamSha256": "49c9703154eb39dc8e72db0e7e2bab2b36c5a315e8961c7ec51598ae78a18b86",
+        "classification": "plugin-adapted",
+        "pluginPath": "tests/plugin/relay-state-gates.test.cjs",
+        "reason": "Port audited relay behavior and isolated regression coverage through plugin path resolution and retained runtime safeguards."
+      },
+      {
+        "path": "templates/agents/opc-product.toml",
+        "upstreamSha256": "1c18affdf448bb418ac5ba53f652473c97585338da5a8fd4ec5b1a5589b509a7",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/references/roles/product.md",
+        "reason": "Deliver upstream relay responsibilities through plugin-scoped generic-agent role instructions without global TOML installation."
+      },
+      {
+        "path": "templates/agents/opc-architect.toml",
+        "upstreamSha256": "43c54026f891c10832318db37071ca84092df4e52157897ca4fe62cf9227da02",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/references/roles/architect.md",
+        "reason": "Deliver upstream relay responsibilities through plugin-scoped generic-agent role instructions without global TOML installation."
+      },
+      {
+        "path": "templates/agents/opc-engineer.toml",
+        "upstreamSha256": "0e663d4e02d5ca3db3701b99805f2a724dab7aa6bfb73548af03c89406feffa5",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/references/roles/engineer.md",
+        "reason": "Deliver upstream relay responsibilities through plugin-scoped generic-agent role instructions without global TOML installation."
+      },
+      {
+        "path": "templates/agents/opc-qa.toml",
+        "upstreamSha256": "47d95205a948cbdab8e3e9223b332e3e6f6660b968718b69c63f82262a9e0cf7",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/references/roles/qa.md",
+        "reason": "Deliver upstream relay responsibilities through plugin-scoped generic-agent role instructions without global TOML installation."
+      },
+      {
+        "path": "templates/agents/opc-delivery.toml",
+        "upstreamSha256": "ca7dcfe0cf502c44d631d7b996e1bb4bd6d05de1291dde30b0772add6d32a10f",
+        "classification": "plugin-adapted",
+        "pluginPath": "plugins/opc-team/skills/opc-team/references/roles/delivery.md",
+        "reason": "Deliver upstream relay responsibilities through plugin-scoped generic-agent role instructions without global TOML installation."
+      },
+      {
+        "path": "install.ps1",
+        "upstreamSha256": "be1439b0bfad9959931785de6f2b569a44e24292eac9581413156d5e4db0247a",
+        "classification": "excluded",
+        "reason": "Global installers and automatic global guidance mutation are outside the explicitly loaded plugin runtime."
+      },
+      {
+        "path": "scripts/install-common.cjs",
+        "upstreamSha256": "30f70acabe81e0b321a1a69e099f1ac6f4b4d9ed300a6df0c2815ea3bb39243c",
+        "classification": "excluded",
+        "reason": "Global installers and automatic global guidance mutation are outside the explicitly loaded plugin runtime."
+      },
+      {
+        "path": "scripts/install-routing.mjs",
+        "upstreamSha256": "6040746b244927ddc51743b17ea537466d7c855eaaf02d54c1f18ff72eb3d4e3",
+        "classification": "excluded",
+        "reason": "Global installers and automatic global guidance mutation are outside the explicitly loaded plugin runtime."
+      },
+      {
+        "path": "routing/AGENTS.fragment.md",
+        "upstreamSha256": "92acd68d647153fb4874438b3fac27dbb928a921cf5626454be3a81951235625",
+        "classification": "excluded",
+        "reason": "Global installers and automatic global guidance mutation are outside the explicitly loaded plugin runtime."
       }
     ],
     "exclusionPolicy": [

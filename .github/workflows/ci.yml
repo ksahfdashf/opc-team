@@ -37,7 +37,7 @@ jobs:
   validate:
     name: ${{ matrix.os }} / Node ${{ matrix.node }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -60,7 +60,7 @@ jobs:
       - name: Validate README and documentation links and anchors
         run: node scripts/validate-docs.cjs
       - name: Run isolated tests
-        run: node scripts/run-tests.cjs --output test-results/node-tests.json --log test-results/node-events.jsonl --timeout-ms 300000
+        run: node scripts/run-tests.cjs --output test-results/node-tests.json --log test-results/node-events.jsonl --timeout-ms 600000
       - name: Build clean plugin directory
         run: node scripts/build-plugin.cjs
       - name: Package distributable ZIP

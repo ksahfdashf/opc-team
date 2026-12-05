@@ -57,11 +57,11 @@
 
 ## 5. 留痕与边界
 
-转播须保留实际作者、发言编号及源消息/报告映射。已有且允许写入的业务任务可按第 6 节使用 relay 留痕；无任务、只读查询或用户禁止落盘时，仅在当前会话保留映射。正式评审还核对当前候选与报告摘要；指纹不是身份或独立思考证明。主持人转播不等于原生子代理直接向主时间线发信，不能宣称已实现客户端原生多人群聊。看板/方案对比辅助复盘，不代替真实问答。没有独立代理能力时披露有限分析，不能宣称正式门禁已过；用户要求不落盘时标注未持久化、无机械门禁结果。查询历史、状态或成员全程只读，不建档、不派工、不更新时间、不产生批准。
+转播须保留实际作者、发言编号及源消息/报告映射。允许落盘且实际采用团队协作的新任务，必须按第 7 节在首次派工前启用审计；第 6 节仅保留 legacy 排版和声明兼容。无任务、只读查询或用户禁止落盘时，仅在当前会话保留映射。正式评审还核对当前候选与报告摘要；指纹不是身份或独立思考证明。主持人转播不等于原生子代理直接向主时间线发信，不能宣称已实现客户端原生多人群聊。看板/方案对比辅助复盘，不代替真实问答。没有独立代理能力时披露有限分析，不能宣称正式门禁已过；用户要求不落盘时标注未持久化、无机械门禁结果。查询历史、状态或成员全程只读，不建档、不派工、不更新时间、不产生批准。
 
-## 6. 任务内转播留痕辅助
+## 6. legacy 转播留痕与排版兼容
 
-`opc-relay.cjs` 自包含于本次实际加载的插件技能目录，路径解析见 [plugin-runtime.md](plugin-runtime.md)。它不依赖基础工具原目录或旧全局安装。`format`、`record`、`render`、`mark-relayed`、`show`、`check` 六类操作服务展示追溯，不接入方案批准或质量硬门禁，也不启动真实代理。不得为运行它给无任务会话建档。
+`opc-relay.cjs` 自包含于本次实际加载的插件技能目录，路径解析见 [plugin-runtime.md](plugin-runtime.md)。它不依赖基础工具原目录或旧全局安装。`format`、`record`、`render`、`mark-relayed`、`show`、`check` 六类操作继续兼容已有 `relay.json` 的源发言、排版和主持人声明；它不核对全员义务，不能替代第 7 节的新任务审计或充当 `verified` 证据，不接入方案批准或质量硬门禁，也不启动真实代理。不得为运行它给无任务会话建档。
 
 任务内 spec 是已有任务中的 JSON 文件，包含 `id`、`phase`、`kind`、`origin`、`agentId`、`name`、`role`、`public:true` 及 `source:{file,startLine,endLine}`；source 指向第 2 节定义的真实公开原始正文文件与行区间。`public:true` 只是调用方对公开片段的声明，不认证身份或内容适宜性；脱敏须在准备源公开正文时完成并如实标注。
 
@@ -87,3 +87,53 @@ node <skill-dir>/scripts/opc-relay.cjs format --spec <已有本地host.json> --f
 ~~~
 
 `format` 仅打印排版，不写输入文件或任务。不要为了普通问答、状态查询或编号分配创建 spec 文件、任务或转播登记。所有辅助命令由负责人内部使用，老板无需记忆；脚本、看板或 HTML 成功不能代替实际发送、真实问答与当前方案批准。
+
+## 7. 3.7.0 派工义务与持久事件队列
+
+本节替代“转播记录完全可选”的新任务流程。新建、允许落盘且实际采用团队协作的任务，必须在第一次真实派工前显式启用新策略；单纯安装、新建任务或打开技能不等于已经启用。旧任务可在明确的当前切换点启用，不补造切换前的成员、事件或送达历史。
+
+### 7.1 先登记义务，再派工
+
+负责人使用 `opc-state.cjs configure-relay <taskDir> --mode audited|strict` 启用策略；它在 `task.json` 绑定 `relayPolicyRequired`，并用独立的 `relay-control.json` 保存义务和公开事件。删除台账不会解除已经绑定的要求。未配置的老任务保持原状态行为，不宣称历史完整。
+
+每个真实派工先有 assignmentId、实际阶段 phase 和职责 role，收到工具真实返回后再绑定 agentId、稳定姓名及实际 dispatchId（宿主未提供时不得编造）。同一代理兼岗沿用同一身份，不把兼岗当两个独立评审人；进入新的实际阶段或接手新的派工时新增对应义务，换人保留旧记录。每条新公开回报按真实 sourceEventId 入队；修订另建事件并保留版本来源，不能原地改写已经声明发送的正文。
+
+成员完成但没有公开正文时保留待补状态，实际向原成员请求。所有已登记义务必须真实绑定、完成并至少提供一条公开事件；每条已登记公开事件都要处理。失败、取消、未完成、未绑定、缺原文和待发送不能自动等同成功，主持人进度、摘要或“QA 已通过”也不能抵扣成员原话。没有实际参与的阶段不强迫凑人、凑话或编造共识。
+
+### 7.2 audited：本地义务审计与主持人声明
+
+以下命令由负责人在已有且允许写入的业务任务内调用；所有脚本自包含于本次实际加载的 `<skill-dir>/scripts/`，通过已解析的绝对路径调用，不写插件缓存或全局配置。JSON 只提供结构化事实，不执行其中的任意命令。示例默认直接用 Node；已有 shell 约定时使用相应包装器，例如要求 rtk 时加 rtk proxy，不把本机包装器当插件依赖。将占位路径和 ID 换成真实值，sourceEventId、代理 ID 和消息 ID 均须来自实际宿主事件。
+
+~~~text
+node <skill-dir>/scripts/opc-state.cjs configure-relay <taskDir> --mode audited
+node <skill-dir>/scripts/opc-relay-control.cjs register <taskDir> --spec <派工义务.json>
+# 实际派工返回后再绑定；不要预先伪造代理 ID。
+node <skill-dir>/scripts/opc-relay-control.cjs bind <taskDir> --spec <真实派工绑定.json>
+node <skill-dir>/scripts/opc-relay-control.cjs event <taskDir> --spec <真实公开事件.json>
+node <skill-dir>/scripts/opc-relay-control.cjs finish <taskDir> --spec <真实完成结果.json>
+node <skill-dir>/scripts/opc-relay-control.cjs render <taskDir> --id <返回的eventId> --format markdown
+# 负责人实际向当前主聊天发送上一步输出后，才登记自己的发送声明。
+node <skill-dir>/scripts/opc-relay-control.cjs declare <taskDir> --spec <发送声明.json>
+node <skill-dir>/scripts/opc-relay-control.cjs inspect <taskDir>
+node <skill-dir>/scripts/opc-relay-control.cjs check <taskDir> --phase <实际阶段>
+~~~
+
+本节的转播模式 `strict` 与质量协议中的复核档位 `strict` 是两个独立概念，不因选了业务严格档就获得宿主发送能力。
+
+任务内 spec 字段：register 为 `{assignmentId,phase,role}`；bind 为 `{assignmentId,agentId,name,dispatchId?}`；event 为 `{assignmentId,sourceEventId,phase,public:true,text,source?,speechId?}`；finish 为 `{assignmentId,outcome,reason?}`，outcome 只记录真实的 completed、failed 或 cancelled，failed/cancelled 必须附非空 reason；declare 为 `{eventId,messageId?,threadId?}`。text 是成员单独提供的公开原始正文，原有标题和外层展示引用不重复包装；source 如提供，可记录 kind/sessionId/messageId/version 及任务内 file/startLine/endLine；选中文件正文必须与 text 完全一致，助手保存当时的文件摘要与正文快照。speechId 可显式承接第 0 节当前会话的稳定编号；省略时仅按本任务已有事件分配，不把任务内自动计数当跨任务会话去重。不要将私有支撑报告整份设为公开。实际字段与限制以当前脚本为准。
+
+`audited` 通过只表示已登记范围内的义务与发送声明符合规则。未被登记的私下派工或漏接的宿主事件不会凭空被发现；本档没有主聊天发送回执验证能力，`declare` 不是送达证明，不能写成“已核实全员送达”。旧 `relay.json` 的 `mark-relayed` 不抵扣新队列，更不能升级为 `verified`。
+
+### 7.3 strict：可信宿主适配器才可核实
+
+严格模式必须由 `opc-relay-runtime.cjs` 的可信适配器实际控制派工、成员事件接收、当前主聊天发送及回读，并提供阶段事件水位/封口。安装包没有原生 Codex 适配器；普通命令行、手填 JSON 能力声明、静态消息 ID 和主持人确认都不能激活这些能力。无实时适配器时 fail closed，保留待办并说明能力缺失。运行时作为 JavaScript 库接入宿主；其命令行不提供可绕过适配器的派工、发送或核实通道，不存在手填 JSON 后就能启用的原生 Codex hook。
+
+适配器回读到目标主线程内、实际助手作者及完整正文一致的消息后，才允许写 `verified`；发送返回本身不够。发送前后崩溃或结果未知时先按稳定幂等键查找，只有宿主能权威确认不存在时才可重试；不能确认就保留 unknown，禁止猜测成功或盲目重发。阶段封口必须先收取最终批次、处理全部事件并实时核验，再绑定当前台账摘要；晚到事件、正文变化或新增义务会使旧封口失效。核实消息记录仍不证明界面渲染或用户已经阅读。
+
+### 7.4 状态推进、恢复与兼容
+
+阶段汇总和最终答复前先读清单并处理待办。配置新策略的任务，在 phase 变化、submit-plan、record-delivery 及 completed 等本地推进入口核查转播要求；它与业务方案批准、质量 QA、返工预算分别检查，不以转播通过代替业务通过。停止、取消、blocked、review 等保留事实的退出仍可使用，不能为了继续工作清空台账、降级模式或伪造已完成。
+
+上下文压缩、进程重启或交接后，先只读 inspect/check，再按原任务、成员、事件和幂等键恢复未处理队列；不重新初始化历史，也不从一条主持人摘要推断所有事件已发送。严格模式还须由可信适配器重新回读、核对水位及有效封口，旧磁盘标记不能代替实时核验。
+
+无任务的开启确认、普通问答、只读状态及禁止落盘场景只按既有排版直接发言，不创建义务文件、业务任务或更新时间；明确说明未持久化、未获得机械完整性保证。查询旧任务也不自动启用新策略或迁移旧记录。

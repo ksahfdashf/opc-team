@@ -723,8 +723,12 @@ function recordDelivery(d, o) {
   const evidence = safeFile(td, o['--evidence'], 'Acceptance');
   assert(fs.statSync(evidence).isFile() && fs.statSync(evidence).size > 0, 'Acceptance must be a non-empty file');
   const done = lock(td);
+  let releaseRelay;
   try {
+    releaseRelay = locks.acquire(td, '.opc-relay-control.lock', { purpose: 'delivery presentation commit' });
     const passed = check(td, { '--stage': 'qa' }); assert(passed.passed, 'QA quality check failed: ' + passed.errors.join('; '));
+    const state = require('./opc-state.cjs');
+    const relayGate = state.requireRelayGate(task, td);
     const q = readLedger(td);
     const delivery = { tier: o['--tier'], entry: o['--entry'], reviewer: o['--reviewer'],
       evidence: path.relative(td, evidence).split(path.sep).join('/'), evidenceHash: digest(evidence),
@@ -734,8 +738,10 @@ function recordDelivery(d, o) {
       assert(fs.statSync(release).isFile() && fs.statSync(release).size > 0, 'Release evidence must be non-empty');
       delivery.releaseEvidence = path.relative(td, release).split(path.sep).join('/'); delivery.releaseEvidenceHash = digest(release);
     }
-    q.delivery = delivery; writeLedger(td, q); return summary(td, q, 'delivery-recorded');
-  } finally { done(); }
+    q.delivery = delivery;
+    writeLedger(td, q, () => state.verifyRelayGate(task, td, {}, relayGate));
+    return summary(td, q, 'delivery-recorded');
+  } finally { try { if (releaseRelay) releaseRelay(); } finally { done(); } }
 }
 function main(argv) {
   const cmd = argv[0]; if (!cmd || cmd === '--help') { console.log('opc-quality.cjs init|show|set-requirement|revise-requirement|inspect-check|record-check|record-observation|record-return|resolve-return|record-delivery|check'); return; }

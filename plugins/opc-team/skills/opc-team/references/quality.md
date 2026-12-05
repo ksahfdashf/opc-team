@@ -14,6 +14,8 @@
 
 新方案的四岗为产品、架构、工程、QA；实际代理及上下文不得互相兼任，也不得与方案作者相同。严格方案评审按槽位分批完成八份独立评估，不要求同时运行八人；它不意味着每个实施阶段固定双人或重复写两套代码。没有独立代理能力时披露有限分析，不声称正式门禁通过。用户明确只读或不落盘时服从限制，并标注没有机械门禁结果。
 
+这里的 `profile=strict` 是业务质量复核强度，与 [meeting.md 第 7 节](meeting.md#7-370-派工义务与持久事件队列) 的转播 `mode=strict` 分开。允许落盘且实际协作的新任务仍须首次派工前启用 audited 转播义务；高质量档不授予宿主派工、发送或回读能力，audited 通过也不代替业务批准、QA、返工预算或交付验收。
+
 ## 1.1 审批前的独立方案门禁
 
 light 非 review 任务初始化 brief.md、requirements.md、proposal.md、architecture.md、test-report.md、acceptance.md、task.json、quality.json。简短讨论和文件归属可写入 brief.md；只有确有独立内容时才创建 discussion.md、tasks.md、delivery.md、prompt.md。不得为了精简省略验收项、源码/验证关联、实际测试或交付入口；独立评审报告仍须按门禁生成并保留来源。standard/strict 和 review 的原始文件布局保持兼容。
@@ -185,4 +187,4 @@ node <skill-dir>/scripts/opc-lock.cjs doctor <taskDir> --lock .opc-quality.lock
 
 仅在实际需要恢复且已核实所有者的情况下，运行 recover-lock，并提供 doctor 返回的 --pid、--process-start、--token 及 --reason。工具要求原所有者及相关检查进程已退出或可确定 PID 已复用，精确核对文件所有者并保存恢复审计；不按锁年龄自动删除。OS 启动时间查询失败时正常写入可继续，但活进程身份不明时不能恢复。旧式空锁、无效锁、外地主机锁及恢复互斥守卫自身不能由命令强制删除，需停止相关操作后离线人工核实。恢复文件锁不授予实施权限、不补造检查结果、不重置质量返工预算。
 
-record-delivery 须先通过当前 QA 检查，记录开发版/体验版/待发布/已发布、实际入口、实际验收者以及任务目录内 acceptance.md 的内容指纹。“已发布”还须 --release-evidence 指向当前任务内真实发布证据；脚本只验证记录和文件新鲜度，不认证 reviewer 身份或发布真实性。旧源码、测试、命令 spec、输出证据或验收文档改动后，旧通过记录不能直接复用。
+record-delivery 须先通过当前 QA 检查；已配置转播策略的任务还须单独满足其转播门禁，不用旧 relay.json、mark-relayed 或主持人“QA 已通过”的摘要抵扣成员事件。记录开发版/体验版/待发布/已发布、实际入口、实际验收者以及任务目录内 acceptance.md 的内容指纹。“已发布”还须 --release-evidence 指向当前任务内真实发布证据；脚本只验证记录和文件新鲜度，不认证 reviewer 身份或发布真实性。旧源码、测试、命令 spec、输出证据或验收文档改动后，旧通过记录不能直接复用。

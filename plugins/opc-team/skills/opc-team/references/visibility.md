@@ -10,7 +10,7 @@
 
 保留真实代理标识、独立报告、问题送达、回应及提问者反馈的关联。随机中文姓名与岗位按 identity.md 沿用；成员介绍、转播、名册和可选片段只用文字，不展示头像、人物图片链接、占位徽章或表情头像，不调用图像生成工具。历史头像相关字符串仅为 legacy 兼容留存，插件不携带或下载头像素材，不参与展示；原生应用或工具卡片由客户端控制，不声称改变它们或过去的消息。collaboration.json、团队看板.md、方案对比.md 用于辅助复盘，不证明活动已发生。状态和历史查询仍只读，不创建或刷新记录。
 
-relay.json 另行维护公开正文的来源摘要、排版与主持人转播声明，不代替 collaboration.json 的事件、方案比较，也不改 task/quality/plan-review。源正文不包含主持人标题或外层引用包装；详细规则见 [meeting.md](meeting.md#2-主聊天逐条转播)。任何展示文件、relay 登记、渲染或显式标记均不证明消息已送达或用户已看见。
+relay-control.json 在允许落盘且实际协作的新任务首次派工前显式配置，维护每次派工/实际阶段的义务及真实公开事件队列；阶段汇总、最终答复和恢复时按 [meeting.md 第 7 节](meeting.md#7-370-派工义务与持久事件队列) 核对。relay.json 只保留 legacy 来源摘要、排版与主持人声明，不抵扣新队列，不代替 collaboration.json 的事件或方案比较，也不改批准、质量与预算。源正文不包含主持人标题或外层引用包装；详细规则见 [meeting.md](meeting.md#2-主聊天逐条转播)。任何看板、静态片段、登记、渲染或主持人声明均不证明客户端已送达或用户已看见；strict 的适配器核实边界只在 meeting.md 维护。
 
 ## 3. 事实、来源与独立性
 
@@ -44,7 +44,7 @@ node <skill-dir>/scripts/opc-visibility.cjs show <taskDir> --view events
 
 spec 必须是任务目录内的实际 JSON；字段和校验以配套脚本及测试为准，不能执行 spec 中的任意命令。init/record/set-options/render 是明确写操作，只在协作实际生效且需要维护展示记录时使用。show 是只读，不创建缺少的档案、不渲染落盘、不更新时间，不改 task.json、quality.json 或 approval。状态/看板查询只用只读路径；已有源记录变化需要写回时先在真实工作流程处理，不能借查询改写历史。
 
-以上写入规则属于 `opc-visibility.cjs`，不要与 `opc-relay.cjs render` 混淆：后者只读返回 Markdown/JSON，不生成看板文件，也不自动标记已转播。relay 六类操作与无任务 `formatHost` 见 [meeting.md](meeting.md#6-任务内转播留痕辅助)。
+以上写入规则属于 `opc-visibility.cjs`，不要与 legacy `opc-relay.cjs render` 或新 `opc-relay-control.cjs render` 混淆：后两者只读返回 Markdown/JSON，不生成看板文件，也不自动声明已转播。legacy 六类操作、无任务 `formatHost` 和新义务队列见 [meeting.md 第 6、7 节](meeting.md#6-legacy-转播留痕与排版兼容)。
 
 ### 事件输入契约
 

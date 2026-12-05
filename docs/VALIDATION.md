@@ -1,5 +1,27 @@
 # 验证记录与边界
 
+## 1.2.0 对齐工具 3.7.0
+
+日期：2026-12-05（Asia/Shanghai）。本轮为增量功能迁移，交付范围为本地插件源码与构建包。内容、兼容规则及来源分类见 [对齐说明](UPSTREAM-370-20261205.md)。
+
+- 接入 task 绑定的转播义务、公开事件队列、阶段及交付门禁；旧未配置任务保持兼容，legacy 声明不提升为 verified。
+- 保留插件路径、系统命令定位、进程清理、批准保护、退回后新 CHECK 与质量初始化锁等独立修复。
+- 独立代码审查的确定性复现推动补齐逐公开事件来源与受控派工完整绑定核对；手工事件、假展示姓名和错误 dispatchId 在发布前拒绝。
+- 独立技能前向评估读取真实技能处理只读既有任务，正确区分 review 豁免与未完成转播；13 个夹具文件的内容及 mtime 均保持不变。
+
+本轮使用新的机器报告，不覆盖旧结果；最终通过与否须同时核对 executed、success、退出码、counts、失败/跳过和 sourceStable：
+
+| 范围 | 当前报告路径 |
+| --- | --- |
+| Windows / Node 24 完整回归 | `test-results/relay370-20261205-node24-full.json` 与事件日志 |
+| Windows / Node 22 新增功能与平台兼容定向回归 | `test-results/relay370-20261205-node22-targeted.json`，不称为 Node 22 全量 |
+| 结构、固定 Schema、文档、技能格式与上游审计 | `test-results/relay370-20261205-validation-final.json` |
+| 独立技能只读评估 | `test-results/relay370-20261205-skill-forward.json` |
+| 本地原生 CLI 隔离安装、体检与卸载 | `test-results/relay370-20261205-cli-lifecycle.json` |
+| 构建与独立 ZIP 核对 | `test-results/relay370-20261205-artifacts.json` |
+
+严格模式测试使用 synthetic host，本包没有原生 Codex 适配器。没有本轮 macOS 实机、远端 CI、桌面真实业务、原生自动投递、界面显示或用户已读的通过证据。常规校验与公共提交条件分开；UNLICENSED 和发布者身份待填状态保持，不能把本轮功能验证解释为公开发布就绪。
+
 ## 1.1.1 Codex 与 GitHub 补充
 
 日期：2026-11-30。本轮为本地开发补充，实施基线 bc94122b398e49020ea7d7b3a4b37c1cc0c3ab76；范围和验收追溯见 [实施记录](COMPLIANCE-IMPLEMENTATION-20261130.md)。用户明确保留 UNLICENSED，发布者名称待用户另行填写，私密联系尚未建立，详见 [公开准备状态](PUBLICATION-READINESS.md)。

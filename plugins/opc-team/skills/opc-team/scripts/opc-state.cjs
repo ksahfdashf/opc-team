@@ -208,6 +208,12 @@ function validateApprovalSource(source, approval, taskId) {
 function validateTask(task, taskDir) {
   assert(plainObject(task), 'task.json must contain an object');
   if (task.qualityRequired !== undefined) assert(typeof task.qualityRequired === 'boolean', 'qualityRequired must be boolean');
+  if (task.relayPolicyRequired !== undefined) {
+    assert(task.relayPolicyRequired === true, 'A configured relay policy cannot be disabled through task updates');
+    assert(['audited', 'strict'].includes(task.relayPolicyMode), 'Invalid bound relay policy mode');
+    assert(isIsoDate(task.relayPolicyStartedAt), 'Invalid relay policy effective time');
+    assert(PHASES.has(task.relayPolicyFromPhase), 'Invalid relay policy starting phase');
+  }
   assert(task.schemaVersion === 1 || task.schemaVersion === 2, 'Unsupported schemaVersion; expected 1 or 2');
   assert(MODES.has(taskMode(task)), 'Invalid task mode');
   if (task.schemaVersion === 2) {
@@ -253,6 +259,61 @@ function readTask(taskDir) {
   return { directory: directory, file: file, raw: raw, task: task };
 }
 
+// Presentation readiness is separate from business approval, QA and rework.
+// Legacy tasks remain unchanged; once bound, a missing sidecar fails closed.
+function readRelayGate(task, directory, options = {}) {
+  const exists = fs.existsSync(path.join(directory, 'relay-control.json'));
+  if (!task.relayPolicyRequired && !exists) return { configured: false, passed: true, ledgerHash: null };
+  assert(exists, 'Relay presentation gate failed: bound relay-control.json is missing; restore the existing record rather than recreating history');
+  const checked = require('./opc-relay-control.cjs').readGate(directory, options);
+  assert(checked.configured, 'Relay presentation gate failed: policy is unavailable');
+  if (task.relayPolicyRequired) assert(checked.mode === task.relayPolicyMode, 'Relay presentation gate failed: policy mode differs from task binding');
+  return checked;
+}
+function requireRelayGate(task, directory, options = {}) {
+  const checked = readRelayGate(task, directory, options);
+  const errors = checked.errors || checked.missing || [];
+  assert(checked.passed, 'Relay presentation gate failed: ' + errors.map(item => typeof item === 'string' ? item : JSON.stringify(item)).join('; '));
+  return checked;
+}
+function verifyRelayGate(task, directory, options, previous) {
+  const current = requireRelayGate(task, directory, options);
+  assert(current.ledgerHash === previous.ledgerHash, 'Relay presentation evidence changed during commit; inspect pending events again');
+}
+function configureRelay(taskDir, options) {
+  Object.keys(options).forEach(key => assert(key === '--mode', 'Unknown configure-relay option ' + key));
+  const mode = options['--mode'];
+  assert(['audited', 'strict'].includes(mode), 'configure-relay requires --mode audited|strict');
+  const current = readTask(taskDir);
+  assert(!['completed', 'cancelled'].includes(current.task.status), 'Configure relay on an active task; historical completion is not retroactively verified');
+  if (current.task.relayPolicyRequired) assert(current.task.relayPolicyMode === mode, 'The bound relay policy cannot be downgraded or switched');
+  if (current.task.relayPolicyRequired) assert(fs.existsSync(path.join(current.directory, 'relay-control.json')), 'The bound relay ledger is missing; restore it instead of initializing an empty replacement');
+  return mutateTask(current.directory, function (task, directory) {
+    assert(!['completed', 'cancelled'].includes(task.status), 'Task stopped before relay policy binding; do not retrofit completed history');
+    const configured = require('./opc-relay-control.cjs').inspect(directory);
+    assert(configured.configured && configured.mode === mode, 'Relay policy initialization changed before task binding');
+    if (task.relayPolicyRequired) { assert(task.relayPolicyMode === mode, 'The bound relay policy cannot be switched'); return; }
+    task.relayPolicyRequired = true;
+    task.relayPolicyMode = mode;
+    task.relayPolicyStartedAt = new Date().toISOString();
+    task.relayPolicyFromPhase = task.phase;
+    return function () {
+      const latest = require('./opc-relay-control.cjs').inspect(directory);
+      assert(latest.configured && latest.mode === mode && latest.ledgerHash === configured.ledgerHash, 'Relay policy changed while binding');
+    };
+  }, 'relay-configured', function (directory) {
+    // Reserve lifecycle state before initializing its sidecar, so an active
+    // task cannot complete between the initial read and policy activation.
+    const latest = readTask(directory).task;
+    assert(!['completed', 'cancelled'].includes(latest.status), 'Configure relay on an active task; historical completion is not retroactively verified');
+    if (latest.relayPolicyRequired) {
+      assert(latest.relayPolicyMode === mode, 'The bound relay policy cannot be downgraded or switched');
+      assert(fs.existsSync(path.join(directory, 'relay-control.json')), 'The bound relay ledger is missing; restore it instead of initializing an empty replacement');
+    }
+    require('./opc-relay-control.cjs').init(directory, { mode });
+  });
+}
+
 function diagnoseTask(taskDir, options = {}) {
   Object.keys(options).forEach(key => assert(key === '--stage', 'Unknown diagnose option ' + key));
   const directory = platformPaths.resolve(taskDir), stages = ['plan', 'architecture', 'qa', 'delivery'];
@@ -291,6 +352,12 @@ function diagnoseTask(taskDir, options = {}) {
     }
   } catch (error) { add('QUALITY_UNAVAILABLE', error.message, 'quality.json', 'Inspect the current quality ledger and evidence; preserve existing history and budgets.'); }
   try {
+    outcome.relay = readRelayGate(task, directory);
+    outcome.presentationReady = outcome.relay.passed;
+    if (!outcome.relay.passed) add('RELAY_GATE_FAILED', 'Public member reports or their relay evidence are incomplete.', 'relay-control.json',
+      'Inspect relay obligations and pending public events; strict policies require the controlled runtime, not a host declaration.', { errors: outcome.relay.errors || outcome.relay.missing || [] });
+  } catch (error) { outcome.presentationReady = false; add('RELAY_UNAVAILABLE', error.message, 'relay-control.json', 'Restore and inspect the bound presentation record; do not reset approval or rework budgets.'); }
+  try {
     const locks = require('./opc-lock.cjs');
     for (const name of fs.readdirSync(directory).filter(value => /^\.opc-[A-Za-z0-9_.-]+\.lock$/.test(value)).sort()) {
       const lock = locks.doctor(directory, name); outcome.locks.push(lock);
@@ -328,6 +395,7 @@ function summary(task, taskDir, action) {
     schemaVersion: task.schemaVersion,
     mode: taskMode(task),
     qualityRequired: task.qualityRequired === true,
+    relayPolicy: task.relayPolicyRequired ? { mode: task.relayPolicyMode, startedAt: task.relayPolicyStartedAt, fromPhase: task.relayPolicyFromPhase } : null,
     approval: task.approval ? {
       status: task.approval.status, planFile: task.approval.planFile,
       planHash: task.approval.planHash, planVersion: task.approval.planVersion,
@@ -407,14 +475,20 @@ function initTask(projectPath, options) {
   return summary(task, taskDir, 'created');
 }
 
-function mutateTask(taskDir, operation, action) {
+function mutateTask(taskDir, operation, action, beforeRelay) {
   const directory = platformPaths.resolve(taskDir);
   // Read/validate before creating any file, including the cooperative writer lock.
   readTask(directory);
   let release;
+  let releaseRelay;
   let temporary;
   try {
     release = require('./opc-lock.cjs').acquire(directory, '.opc-state.lock', { purpose: 'state ' + (action || 'update') });
+    if (typeof beforeRelay === 'function') beforeRelay(directory);
+    // Supported relay writers share this lease through the final task rename.
+    // Always take it, including before initial policy configuration, so policy
+    // activation and a last-moment public report cannot race task completion.
+    releaseRelay = require('./opc-lock.cjs').acquire(directory, '.opc-relay-control.lock', { purpose: 'state presentation commit' });
     const current = readTask(directory);
     const task = current.task;
     const before = JSON.stringify(task);
@@ -431,7 +505,7 @@ function mutateTask(taskDir, operation, action) {
     return summary(task, directory, action || 'updated');
   } finally {
     if (temporary) { try { fs.unlinkSync(temporary); } catch (_) {} }
-    if (release) release();
+    try { if (releaseRelay) releaseRelay(); } finally { if (release) release(); }
   }
 }
 
@@ -458,19 +532,23 @@ function updateTask(taskDir, options) {
       (task.phase === previousPhase || !IMPLEMENTATION_PHASES.has(task.phase)) &&
       options['--role-status'] !== 'running';
     const approvedRequired = requireImplementationApproval(task, directory, stoppingRecord);
+    const relayOptions = task.status === 'completed' ? {} : { phase: previousPhase, allowEmptyPhase: true };
+    const relayGate = task.status === 'completed' || task.phase !== previousPhase
+      ? requireRelayGate(task, directory, relayOptions) : null;
     let qualityHash = null;
     if (taskMode(task) === 'build' && task.qualityRequired === true && task.status === 'completed') {
       const checked = require('./opc-quality.cjs').check(directory, { '--stage': 'delivery' });
       assert(checked.passed, 'Quality delivery gate failed: ' + checked.errors.join('; '));
       qualityHash = checked.ledgerHash;
     }
-    if (approvedRequired || qualityHash) {
+    if (approvedRequired || qualityHash || relayGate) {
       return function () {
         if (approvedRequired) assert(approvalCurrent(task, directory), 'Approved proposal changed while updating; submit-plan and approve again');
         if (qualityHash) {
           const checked = require('./opc-quality.cjs').check(directory, { '--stage': 'delivery' });
           assert(checked.passed && checked.ledgerHash === qualityHash, 'Quality delivery evidence changed while completing');
         }
+        if (relayGate) verifyRelayGate(task, directory, relayOptions, relayGate);
       };
     }
   }, 'updated');
@@ -481,6 +559,8 @@ function submitPlan(taskDir, options) {
   assert(typeof options['--plan'] === 'string' && options['--plan'].trim(), '--plan is required');
   return mutateTask(taskDir, function (task, directory) {
     const plan = planSnapshot(directory, options['--plan']);
+    const relayOptions = { phase: task.phase, allowEmptyPhase: true };
+    const relayGate = requireRelayGate(task, directory, relayOptions);
     const mode = taskMode(task);
     // A formerly submitted identical file may now have stale reviews or open
     // returns. The mandatory gate precedes even the unchanged fast path.
@@ -499,6 +579,7 @@ function submitPlan(taskDir, options) {
     task.phase = 'proposal';
     return function () {
       verifyPlanQuality(directory, plan, fingerprint, 'submitting');
+      verifyRelayGate(task, directory, relayOptions, relayGate);
     };
   }, 'submitted');
 }
@@ -559,12 +640,13 @@ function main(args) {
       '  init <projectPath> --title <title> --goal <goal> [--id <id>] [--mode build|plan|review] [--quality-profile light|standard|strict]\n' +
       '  show <taskDir>\n' +
       '  diagnose <taskDir> [--stage plan|architecture|qa|delivery] (strictly read-only)\n' +
+      '  configure-relay <taskDir> --mode audited|strict (explicit policy cutover; no historical backfill)\n' +
       '  submit-plan <taskDir> --plan <task-relative-or-absolute-inside-task.md>\n' +
       '  approve <taskDir> --by user --message <explicit-user-reply> [--message-id <actual-id>] [--session-id <actual-id>] [--plan-version <version>] [--scope-reviewed compatible --scope-note <actual-compatibility-basis>]\n' +
       '  update <taskDir> [--status <status>] [--phase <phase>] [--role <role>] [--role-status <status>] [--message <summary>]\n');
     return;
   }
-  assert(['init', 'show', 'diagnose', 'update', 'submit-plan', 'approve'].includes(command), 'Unknown command ' + command);
+  assert(['init', 'show', 'diagnose', 'configure-relay', 'update', 'submit-plan', 'approve'].includes(command), 'Unknown command ' + command);
   assert(args[1] && !args[1].startsWith('--'), 'A project or task directory is required');
   let result;
   if (command === 'init') result = initTask(args[1], parseOptions(args.slice(2), new Set(['--title', '--goal', '--id', '--mode', '--quality-profile'])));
@@ -574,13 +656,14 @@ function main(args) {
     result = summary(current.task, current.directory, 'read');
   }
   if (command === 'diagnose') result = diagnoseTask(args[1], parseOptions(args.slice(2), new Set(['--stage'])));
+  if (command === 'configure-relay') result = configureRelay(args[1], parseOptions(args.slice(2), new Set(['--mode'])));
   if (command === 'update') result = updateTask(args[1], parseOptions(args.slice(2), new Set(['--status', '--phase', '--role', '--role-status', '--message'])));
   if (command === 'submit-plan') result = submitPlan(args[1], parseOptions(args.slice(2), new Set(['--plan'])));
   if (command === 'approve') result = approvePlan(args[1], parseOptions(args.slice(2), new Set(['--by', '--message', '--message-id', '--session-id', '--plan-version', '--scope-reviewed', '--scope-note'])));
   process.stdout.write(JSON.stringify(result) + '\n');
 }
 
-module.exports = { main: main, validateTask: validateTask, readTask: readTask, initTask: initTask, updateTask: updateTask, submitPlan: submitPlan, approvePlan: approvePlan, approvalCurrent: approvalCurrent, approvalDiagnosis, diagnoseTask, classifyApproval, explicitApproval, planSnapshot: planSnapshot };
+module.exports = { main: main, validateTask: validateTask, readTask: readTask, initTask: initTask, updateTask: updateTask, submitPlan: submitPlan, approvePlan: approvePlan, approvalCurrent: approvalCurrent, approvalDiagnosis, diagnoseTask, classifyApproval, explicitApproval, planSnapshot: planSnapshot, configureRelay, readRelayGate, requireRelayGate, verifyRelayGate };
 if (require.main === module) {
   try { main(process.argv.slice(2)); }
   catch (error) { process.stderr.write('opc-state: ' + error.message + '\n'); process.exitCode = 1; }
