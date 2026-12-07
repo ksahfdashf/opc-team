@@ -1,5 +1,25 @@
 # 验证记录与边界
 
+## 1.2.1 MIT 与 Friday 发布信息
+
+日期：2026-12-07（Asia/Shanghai）。用户明确选择 MIT，版权署名和公开发布者名称均为 Friday。
+
+- 根许可证为完整 MIT 正文，版权行是 Copyright (c) 2026 Friday；package 与两份插件清单统一 MIT/Friday/1.2.1，保留 private:true 防止误发 npm。
+- 固定 Agent Plugins Schema 保持原 Apache-2.0；补充完整许可与 [第三方说明](../THIRD_PARTY_NOTICES.md)，未修改固定 Schema 内容或摘要。开发依赖不进入插件 ZIP。
+- 本轮修改许可、发布元数据、文档及相关分发验证，不修改插件运行功能；不会把 1.2.0 全量回归记成本轮新执行。
+- README 与当前发布说明采用新许可和署名；原 UNLICENSED 说明仅作为明确历史记录保留，不给旧包改写授权或摘要。
+
+本轮机器证据使用新的路径，结果以实际退出码、passed/success、counts 和源码稳定性为准：
+
+| 检查 | 证据 |
+| --- | --- |
+| 结构、固定 Schema、文档、公共提交与 Codex profile | `test-results/opensource121-20261207-validation.json` |
+| 许可／元数据／打包／文档与报告工具定向测试 | `test-results/opensource121-20261207-tests.json` 及事件日志 |
+| 实际 ZIP、完整 MIT、发布者与第三方排除边界 | `test-results/opensource121-20261207-artifacts.json` |
+| 本地开源准备汇总 | `test-results/opensource121-20261207-summary.json` |
+
+本地公共提交检查不等于官方身份验证或审核通过。本轮不更改 GitHub 可见性，不创建远端 Release，不安装到真实 CODEX_HOME；私密支持渠道、远端 CI、macOS 实机和桌面业务验收按真实状态分别记录。
+
 ## 1.2.0 对齐工具 3.7.0
 
 日期：2026-12-05（Asia/Shanghai）。本轮为增量功能迁移，交付范围为本地插件源码与构建包。内容、兼容规则及来源分类见 [对齐说明](UPSTREAM-370-20261205.md)。

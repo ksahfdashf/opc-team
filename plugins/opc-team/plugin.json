@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "opc-team",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Session-scoped software delivery with independent reviews, explicit approval and traceable verification.",
   "repository": "https://github.com/ksahfdashf/opc-team",
   "keywords": [
@@ -31,10 +31,11 @@
         ],
         "brandColor": "#1D2330",
         "composerIcon": "./assets/opc-team.svg",
-        "logo": "./assets/opc-team.svg"
+        "logo": "./assets/opc-team.svg",
+        "developerName": "Friday"
       },
       "publication": {
-        "release_notes": "Add task-bound audited relay obligations, phase and delivery gates, and a controlled adapter runtime while preserving plugin portability and quality protections. A native Codex delivery adapter is not included.",
+        "release_notes": "License first-party code under MIT, credit Friday as copyright holder and publisher, and retain the development-only Agent Plugins schema under Apache-2.0. Runtime behavior is unchanged from 1.2.0.",
         "translations": {
           "zh-CN": {
             "subtitle": "方案评审、明确批准与可追溯的软件交付",
@@ -43,5 +44,9 @@
         }
       }
     }
-  }
+  },
+  "author": {
+    "name": "Friday"
+  },
+  "license": "MIT"
 }

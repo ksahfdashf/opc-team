@@ -1,7 +1,7 @@
 {
   "runtimeSourceVersion": "3.6.0",
   "sourceProject": "Codex OPC Tool",
-  "pluginVersion": "1.2.0",
+  "pluginVersion": "1.2.1",
   "hashMeaning": "upstreamSha256 identifies imported originals before plugin adaptation, not the final files. Use the generated build manifest and ZIP SHA-256 for release integrity.",
   "importedFiles": [
     {

@@ -1,6 +1,6 @@
 # 支持与提问
 
-先阅读 [README](README.md)、[开发文档](docs/DEVELOPMENT.md) 及已有问题。本项目当前是本地开发补充版，公开授权与发布条件尚未完成，详见 [发布准备状态](docs/PUBLICATION-READINESS.md)。
+先阅读 [README](README.md)、[开发文档](docs/DEVELOPMENT.md) 及已有问题。本项目由 Friday 维护，当前版本为 1.2.1，采用 [MIT 许可证](LICENSE)。各分发入口与验证范围见 [发布准备状态](docs/PUBLICATION-READINESS.md)。
 
 ## 普通反馈
 

@@ -1,8 +1,8 @@
 {
   "name": "opc-team-plugin-workspace",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "description": "Development and distribution workspace for the OPC Team Codex plugin.",
   "engines": {
     "node": ">=22"
@@ -21,5 +21,8 @@
     "audit:upstream": "node scripts/audit-upstream.cjs",
     "validate:submission": "node scripts/validate-submission.cjs",
     "validate:codex": "node scripts/validate-submission.cjs --profile codex"
+  },
+  "author": {
+    "name": "Friday"
   }
 }

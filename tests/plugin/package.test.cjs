@@ -23,6 +23,12 @@ function fixture() {
   return dir;
 }
 function snapshot(folder) { return Object.fromEntries(common.walk(folder).map(file => [file.path, { sha256: common.sha256(fs.readFileSync(file.absolute)), mtime: fs.statSync(file.absolute).mtimeMs }])); }
+function assertReleaseMetadata(readOutput, dir) {
+  assert.deepEqual(readOutput('LICENSE'), fs.readFileSync(path.join(dir, 'LICENSE')), 'The license bytes survive distribution unchanged');
+  for (const relative of ['plugin.json', '.codex-plugin/plugin.json']) {
+    assert.deepEqual(readOutput(relative), fs.readFileSync(path.join(dir, 'plugins/opc-team', relative)), 'Publisher and other manifest metadata survive distribution unchanged: ' + relative);
+  }
+}
 function unzipStored(bytes) {
   const entries = new Map(); let offset = 0;
   while (bytes.readUInt32LE(offset) === 0x04034b50) {
@@ -65,6 +71,7 @@ test('build copies only declared runtime files, hashes every copy and is repeata
   const manifest = JSON.parse(fs.readFileSync(result.manifest)); assert.equal(manifest.version, fs.readFileSync(path.join(dir, 'VERSION'), 'utf8').trim());
   assert.equal(manifest.files.filter(file => file.path === 'assets/opc-team.svg').length, 1);
   for (const file of manifest.files) assert.equal(common.sha256(fs.readFileSync(path.join(result.output, file.path))), file.sha256);
+  assertReleaseMetadata(relative => fs.readFileSync(path.join(result.output, relative)), dir);
   assert.ok(!manifest.files.some(file => /test|avatars|installer|marketplace/.test(file.path)));
   const before = snapshot(result.output); assert.equal(build({ root: dir }).files, result.files); assert.deepEqual(snapshot(result.output), before);
 });
@@ -88,6 +95,7 @@ test('ZIP contains one plugin root with actual bytes, CRCs and SHA256 checksums'
   assert.equal(common.sha256(bytes), result.sha256); assert.equal(fs.readFileSync(result.checksum, 'utf8').trim(), result.sha256 + '  ' + path.basename(result.output));
   assert.ok(entries.has('opc-team/plugin.json')); assert.ok(entries.has('opc-team/.codex-plugin/plugin.json')); assert.ok(entries.has('opc-team/skills/opc-team/SKILL.md')); assert.ok(entries.has('opc-team/BUILD-MANIFEST.json'));
   assert.ok(entries.has('opc-team/assets/opc-team.svg'));
+  assertReleaseMetadata(relative => entries.get('opc-team/' + relative), dir);
   for (const name of entries.keys()) assert.ok(name.startsWith('opc-team/') && !name.includes('..') && !/avatars|test-helper|\.test\./.test(name));
   const manifest = JSON.parse(entries.get('opc-team/BUILD-MANIFEST.json').toString('utf8'));
   for (const entry of manifest.files) assert.equal(common.sha256(entries.get('opc-team/' + entry.path)), entry.sha256);

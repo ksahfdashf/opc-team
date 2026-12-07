@@ -1,6 +1,6 @@
 # OPC Team
 
-**当前状态：1.2.0 本地开发补充版，未公开发布。** 用户本轮决定暂不选择开源许可，继续保持 `UNLICENSED`；发布者名称由用户另行填写，尚无真实值。第三方授权、私密安全联系与公开发行条件仍待核对，详见 [发布准备状态](docs/PUBLICATION-READINESS.md)。以下本地安装说明面向已获相应授权的测试与协作，不表示公开使用或再分发许可已具备。
+**当前版本：1.2.1 · [MIT 许可证](LICENSE) · 维护者／发布者：Friday。**
 
 让 Codex 帮你分工做软件：**你说想做什么，它先给方案；你同意后，它再写代码、测试，并告诉你怎么使用。**
 
@@ -87,11 +87,11 @@ $opc-team:opc-team 帮我分析这个项目的登录流程，指出问题并给�
 
 ## 首次安装
 
-当前采用**桌面端本地 marketplace 安装**，没有本项目提供的双击安装程序。先由有权限的维护者提供源码并确认使用授权；遇到环境问题请让熟悉 Codex 的同事协助。
+当前采用**桌面端本地 marketplace 安装**，没有本项目提供的双击安装程序。获取本项目源码后，按下面的步骤安装；遇到环境问题请让熟悉 Codex 的同事协助。
 
-开始前，需要可正常使用 Codex、Node.js 22 或更高版本，以及支持本地 marketplace、插件和独立子代理的桌面客户端。当前官方说明使用 ChatGPT 桌面应用中的 Codex／Work 安装与测试本地插件；具体可用性受客户端和账户控制。这里没有宣称本轮已完成真实桌面安装验收。
+开始前，需要可正常使用 Codex、Node.js 22 或更高版本，以及支持本地 marketplace、插件和独立子代理的桌面客户端。当前官方说明使用 ChatGPT 桌面应用中的 Codex／Work 安装与测试本地插件；具体可用性受客户端和账户控制。平台与客户端的已验证范围见 [验证记录](docs/VALIDATION.md)。
 
-1. 获取已获授权的本项目文件，在桌面应用中将仓库根作为项目打开。该目录应同时包含 `README.md` 和 `.agents/plugins/marketplace.json`。
+1. 获取本项目文件，在桌面应用中将仓库根作为项目打开。该目录应同时包含 `README.md` 和 `.agents/plugins/marketplace.json`。
 2. 重启桌面应用，打开 **Plugins Directory（插件目录）**，在来源中选择 **OPC Team 插件市场**，查看并安装／启用**标识为 `opc-team` 的 OPC Team 插件**。
 3. 如果来源未出现，先确认打开的是正确仓库、客户端支持该能力，再交由维护者排查。技术人员也可在仓库根使用 CLI 注册来源：
 
@@ -138,6 +138,6 @@ $opc-team:opc-setup 请检查这个插件是否已加载、这次聊天能否使
 - [构建与发布](docs/RELEASING.md)：打包、分发和版本维护。
 - [验证记录](docs/VALIDATION.md)：已经测过什么，以及哪些环境还没验证。
 - [贡献指南](CONTRIBUTING.md)、[支持说明](SUPPORT.md)、[安全政策](SECURITY.md)与[行为准则](CODE_OF_CONDUCT.md)：协作入口及尚未建立的私密处理能力。
-- [发布准备状态](docs/PUBLICATION-READINESS.md)：身份、授权、第三方义务和实际发布未决项。
+- [发布准备状态](docs/PUBLICATION-READINESS.md)：许可与署名、第三方义务及各分发入口的核验状态。
 
-本轮明确保留 `UNLICENSED`，不新增一般使用、修改或再分发授权；具体见 [LICENSE](LICENSE)。仓库文件、社区模板或本地包的存在均不等于已开源。
+本项目自有内容采用 [MIT 许可证](LICENSE)，版权署名为 Friday。使用或分发时请保留许可证及版权声明；固定 Schema 等第三方内容保留各自许可，详见 [第三方许可与来源](THIRD_PARTY_NOTICES.md)。

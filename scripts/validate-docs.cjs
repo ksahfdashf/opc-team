@@ -75,7 +75,7 @@ function documents(root) {
       else if (entry.isFile() && /\.md$/i.test(file)) found.push(file);
     }
   }
-  for (const name of ['README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'SUPPORT.md', 'CODE_OF_CONDUCT.md']) {
+  for (const name of ['README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'SUPPORT.md', 'CODE_OF_CONDUCT.md', 'THIRD_PARTY_NOTICES.md']) {
     const file = path.join(root, name);
     if (!fs.existsSync(file)) continue;
     const info = fs.lstatSync(file);
